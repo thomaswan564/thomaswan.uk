@@ -10,6 +10,7 @@
   <meta property="og:title" content="OCS AI 題庫 — 原創項目" />
   <meta property="og:description" content="為 OCS 網課助手而開發的 AI 答題後端：Worker／本機雙版本，附部署教學。" />
   <meta property="og:image" content="https://thomaswan.uk/original/img/ocs-ai-answerer.svg" />
+  <link rel="stylesheet" href="/assets/site.css" />
   <style>
     :root {
       --bg: #f5f5f7;
@@ -142,14 +143,31 @@
     td strong { font-weight: 600; }
 
     /* ---------- Tabs ---------- */
-    .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--accent-soft); border-radius: 999px; margin-bottom: 28px; }
+    .tabs { position: relative; display: inline-flex; gap: 4px; padding: 4px; background: var(--accent-soft); border-radius: 999px; margin-bottom: 28px; }
+    .tab-pill {
+      position: absolute; top: 4px; left: 0; height: calc(100% - 8px); width: 0;
+      border-radius: 999px; background: var(--card);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1), width 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+      pointer-events: none; z-index: 0;
+    }
     .tab {
+      position: relative; z-index: 1;
       border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600;
       padding: 9px 20px; border-radius: 999px; cursor: pointer;
+      transition: color 0.25s ease;
     }
-    .tab[aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    .tab[aria-selected="true"] { color: var(--text); }
     .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .panel[hidden] { display: none; }
+    .panel.slide-in-right { animation: panelInRight 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .panel.slide-in-left { animation: panelInLeft 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    @keyframes panelInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+    @keyframes panelInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-pill { transition: none; }
+      .panel.slide-in-right, .panel.slide-in-left { animation: none; }
+    }
 
     /* ---------- Steps ---------- */
     .steps { display: flex; flex-direction: column; gap: 26px; }
@@ -217,11 +235,19 @@
       <li><a href="../">原創項目</a></li>
       <li><a href="../../share">轉載項目</a></li>
       <li><a href="../../contact">聯絡方式</a></li>
-      <li><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">GitHub</a></li>
+      <li><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener" title="專案倉庫">GitHub</a></li>
       <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
     </ul>
   </nav>
 </header>
+<nav class="crumbs" aria-label="路徑">
+  <ol>
+    <li><a href="/">首頁</a></li>
+    <li><a href="/original">原創項目</a></li>
+    <li><span aria-current="page">OCS AI 題庫</span></li>
+  </ol>
+</nav>
+
 
 <main id="main">
   <!-- Hero -->
@@ -321,6 +347,7 @@
     <p class="section-lede">以下每一步都是實際操作過的，截圖取自真實執行畫面。</p>
 
     <div class="tabs" role="tablist" aria-label="部署方式">
+      <span class="tab-pill" aria-hidden="true"></span>
       <button class="tab" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="true">本機版（Windows）</button>
       <button class="tab" role="tab" id="tab-worker" aria-controls="panel-worker" aria-selected="false" tabindex="-1">Worker 版（Cloudflare）</button>
     </div>
@@ -510,6 +537,8 @@ wrangler deploy</pre>
     <a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">GitHub</a> ·
     <a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a>
   </p>
+
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">專案倉庫</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">下載</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/ocs-ai-answerer/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/issues" rel="noopener">回報問題</a></p>
 </footer>
 
 <script>
@@ -522,17 +551,44 @@ wrangler deploy</pre>
   }
   if (localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
 
-  // Tabs（鍵盤可用）
+  // Tabs：滑動指示器 + 面板左右滑入（鍵盤可用）
   const tabs = Array.from(document.querySelectorAll('.tab'));
-  function selectTab(tab) {
+  const tablist = document.querySelector('.tabs');
+  const pill = document.querySelector('.tab-pill');
+  let activeIndex = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+
+  function movePill(tab, animate) {
+    if (!pill || !tab) return;
+    if (!animate) pill.style.transition = 'none';
+    pill.style.width = tab.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+    if (!animate) requestAnimationFrame(() => (pill.style.transition = ''));
+  }
+
+  function selectTab(tab, animate = true) {
+    const nextIndex = tabs.indexOf(tab);
+    if (nextIndex === -1) return;
+    const goingRight = nextIndex > activeIndex;
+
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      panel.classList.remove('slide-in-left', 'slide-in-right');
+      if (on && animate) {
+        // 觸發重排，讓動畫可以重播
+        void panel.offsetWidth;
+        panel.classList.add(goingRight ? 'slide-in-right' : 'slide-in-left');
+      }
     });
-    tab.focus();
+
+    movePill(tab, animate);
+    activeIndex = nextIndex;
+    tab.focus({ preventScroll: true });
   }
+
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', (e) => {
@@ -542,6 +598,11 @@ wrangler deploy</pre>
       selectTab(next);
     });
   });
+
+  // 初始定位（等字體載入完再量一次，避免寬度偏差）
+  movePill(tabs[activeIndex], false);
+  window.addEventListener('load', () => movePill(tabs[activeIndex], false));
+  window.addEventListener('resize', () => movePill(tabs[activeIndex], false));
 </script>
 </body>
 </html>

@@ -22,11 +22,17 @@
       <li class="hide-sm"><a href="/share">轉載項目</a></li>
       <li><a href="/contact">聯絡方式</a></li>
       <li class="hide-sm"><a href="/support-me">支持我</a></li>
-      <li class="hide-sm"><a href="https://github.com/thomaswan564/thomaswan.uk/" rel="noopener">GitHub</a></li>
+      <li class="hide-sm"><a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" title="網站倉庫">GitHub</a></li>
       <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
     </ul>
   </nav>
 </header>
+<nav class="crumbs" aria-label="路徑">
+  <ol>
+    <li><span aria-current="page">首頁</span></li>
+  </ol>
+</nav>
+
 
 <main id="main">
   <section class="hero">
@@ -81,17 +87,9 @@
         <h3>OCS AI 題庫</h3>
         <p>為 OCS 網課助手而開發的 AI 答題後端，Cloudflare Worker 與本機雙版本。</p>
       </a>
-      <a class="card" href="/original#dormitory" data-reveal>
-        <h3>智慧宿舍管理系統</h3>
-        <p>使用 ESP32 與 NFC 技術，實現宿舍門禁與學生出入統計。</p>
-      </a>
-      <a class="card" href="/original#lighting" data-reveal>
-        <h3>WiFi 控制機頂燈系統</h3>
-        <p>與 OBS 聯動，自動顯示拍攝狀態，無線同步多台攝像頭。</p>
-      </a>
-      <a class="card" href="/original#canteen" data-reveal>
-        <h3>智能飯堂碗櫃</h3>
-        <p>整合 NFC 模組與 Web 介面，實現飯碗與飯卡綁定管理。</p>
+      <a class="card" href="/original/qrcode-generator" data-reveal>
+        <h3>QR Code 生成器</h3>
+        <p>網址、WiFi、純文字，一鍵生成可掃描的 QR Code，純前端免安裝。</p>
       </a>
     </div>
     <p style="margin-top:24px" data-reveal>
@@ -104,18 +102,14 @@
     <p class="sub" data-reveal>滾動到這裡時自動跑一次。</p>
     <div class="skills">
       <div class="skill" data-reveal>
-        <div class="skill-name"><span>Web 開發</span><span class="pct">0%</span></div>
-        <div class="skill-bar"><div class="skill-bar-fill" data-percentage="53"></div></div>
+        <div class="skill-name"><span>OCS AI 題庫</span><span class="pct">0%</span></div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-percentage="90"></div></div>
       </div>
       <div class="skill" data-reveal>
-        <div class="skill-name"><span>Minecraft 伺服器</span><span class="pct">0%</span></div>
-        <div class="skill-bar"><div class="skill-bar-fill" data-percentage="0"></div></div>
-      </div>
-      <div class="skill" data-reveal>
-        <div class="skill-name"><span>智能飯堂碗櫃（已完成）</span><span class="pct">0%</span></div>
+        <div class="skill-name"><span>QR Code 生成器</span><span class="pct">0%</span></div>
         <div class="skill-bar"><div class="skill-bar-fill" data-percentage="100"></div></div>
       </div>
-    </div>
+          </div>
   </section>
 </main>
 
@@ -124,6 +118,8 @@
   <p style="margin-top:8px">
     <a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a>
   </p>
+
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
 </footer>
 
 <button class="back-to-top" aria-label="回到頂端">↑</button>

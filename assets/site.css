@@ -140,6 +140,33 @@ header.site {
 /* ---------- 版面 ---------- */
 main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
+section[id], .block[id], [id] { scroll-margin-top: 84px; }
+
+/* ---------- 上層路徑列（麵包屑） ---------- */
+.crumbs {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 12px 24px 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.crumbs li { display: flex; align-items: center; gap: 6px; }
+.crumbs li + li::before {
+  content: '›';
+  color: color-mix(in srgb, var(--text-2) 60%, transparent);
+  margin-right: 2px;
+}
+.crumbs a { color: var(--text-2); }
+.crumbs a:hover { color: var(--text); text-decoration: none; }
+.crumbs [aria-current="page"] { color: var(--text); font-weight: 600; }
+
 .hero { padding: 92px 0 56px; text-align: center; }
 .eyebrow {
   display: inline-block;
@@ -231,6 +258,13 @@ a.card:hover {
   text-decoration: none;
 }
 .card p { color: var(--text-2); font-size: 14.5px; }
+.repo-meta {
+  margin-top: 12px;
+  font-size: 12.5px !important;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.card.repo h3 { word-break: break-word; }
 
 /* 圖片棋盤（原創／轉載） */
 .gallery {

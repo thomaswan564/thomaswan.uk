@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>原創項目 — Thomas Wan</title>
-  <meta name="description" content="Thomas Wan 的原創項目：AI 題庫、QR Code 生成器、智慧宿舍、機頂燈與智能飯堂碗櫃。" />
+  <meta name="description" content="Thomas Wan 的原創項目：OCS AI 題庫與 QR Code 生成器。" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/assets/site.css" />
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
@@ -21,17 +21,24 @@
       <li><a href="/original" aria-current="page">原創項目</a></li>
       <li class="hide-sm"><a href="/share">轉載項目</a></li>
       <li><a href="/contact">聯絡方式</a></li>
-      <li><a href="https://github.com/thomaswan564/thomaswan.uk/" rel="noopener">GitHub</a></li>
+      <li><a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" title="網站倉庫">GitHub</a></li>
       <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
     </ul>
   </nav>
 </header>
 
+<nav class="crumbs" aria-label="路徑">
+  <ol>
+    <li><a href="/">首頁</a></li>
+    <li><span aria-current="page">原創項目</span></li>
+  </ol>
+</nav>
+
 <main id="main">
   <section class="hero" style="padding-bottom:24px">
     <span class="eyebrow" data-reveal>Projects</span>
     <h1 data-reveal>原創項目</h1>
-    <p class="lede" data-reveal>由自己構思、自己動手做的項目：軟硬體整合、小工具與開源服務。</p>
+    <p class="lede" data-reveal>由自己構思、自己動手做的項目：一個 AI 題庫後端，一個純前端的 QR Code 工具。</p>
   </section>
 
   <section class="block" style="border-top:0;padding-top:8px">
@@ -44,52 +51,106 @@
         <img src="/original/img/qrcode-generator.svg" alt="QR Code 生成器封面" loading="lazy" />
         <span class="tile-label">QR Code 生成器</span>
       </a>
-      <a class="tile" href="#dormitory" data-reveal>
-        <img src="/original/img/dormitory.svg" alt="智慧宿舍管理系統" loading="lazy" />
-        <span class="tile-label">智慧宿舍管理系統</span>
-      </a>
-      <a class="tile" href="#lighting" data-reveal>
-        <img src="/original/img/lighting.svg" alt="WiFi 控制機頂燈系統" loading="lazy" />
-        <span class="tile-label">WiFi 控制機頂燈</span>
-      </a>
-      <a class="tile" href="#canteen" data-reveal>
-        <img src="/original/img/canteen.svg" alt="智能飯堂碗櫃" loading="lazy" />
-        <span class="tile-label">智能飯堂碗櫃</span>
-      </a>
     </div>
   </section>
 
-  <section class="block" id="dormitory">
-    <h2 data-reveal>智慧宿舍管理系統</h2>
-    <p class="sub" data-reveal>使用 ESP32 與 NFC 技術，實現宿舍門禁與學生出入統計。</p>
-    <div class="card" data-reveal>
-      <p>住宿舍最麻煩的是「誰進來了、誰還沒回來」。這個系統以 ESP32 讀 NFC 卡，把進出紀錄即時送到後台，並在網頁上顯示當前在房人數與歷史紀錄。</p>
+  <section class="block" id="github">
+    <h2 data-reveal>GitHub 專案</h2>
+    <p class="sub" data-reveal>
+      自動同步自 <a href="https://github.com/thomaswan564?tab=repositories" rel="noopener">@thomaswan564</a>，每次載入更新；
+      只列出公開、非 fork、未封存的專案。
+    </p>
+    <div class="grid grid-3" id="repoGrid" aria-live="polite" aria-busy="true">
+      <p class="hint" id="repoState">正在讀取 GitHub…</p>
     </div>
-  </section>
-
-  <section class="block" id="lighting">
-    <h2 data-reveal>WiFi 控制機頂燈系統</h2>
-    <p class="sub" data-reveal>與 OBS 聯動，自動顯示拍攝狀態，無線同步多台攝像頭。</p>
-    <div class="card" data-reveal>
-      <p>拍攝時最怕忘記「正在錄影」。機頂燈透過 WiFi 接收 OBS 的狀態，自動亮起或變色，多台機可以同步顯示同一個狀態。</p>
-    </div>
-  </section>
-
-  <section class="block" id="canteen">
-    <h2 data-reveal>智能飯堂碗櫃</h2>
-    <p class="sub" data-reveal>整合 NFC 模組與 Web 介面，實現飯碗與飯卡綁定管理。</p>
-    <div class="card" data-reveal>
-      <p>把飯碗與飯卡綁定，借出與歸還都自動記錄，減少人手登記與遺失。前端是網頁介面，管理員可以即時看到每個櫃格的狀態。</p>
-    </div>
+    <p style="margin-top:24px" data-reveal>
+      <a href="https://github.com/thomaswan564?tab=repositories" rel="noopener">在 GitHub 看全部 →</a>
+    </p>
   </section>
 </main>
 
 <footer class="site">
   <p>&copy; <span id="currentYear"></span> Thomas Wan · 保留所有權利</p>
   <p style="margin-top:8px"><a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a></p>
+
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
 </footer>
 
 <button class="back-to-top" aria-label="回到頂端">↑</button>
 <script src="/assets/site.js"></script>
+<script>
+  /* 由 GitHub API 同步公開專案；失敗時顯示連結，不影響其他內容 */
+  (function () {
+    var user = 'thomaswan564';
+    var skip = ['thomaswan.uk']; // 網站本身的 repo 不列
+    var grid = document.getElementById('repoGrid');
+    var state = document.getElementById('repoState');
+
+    function fmtDate(iso) {
+      if (!iso) return '';
+      var d = new Date(iso);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+
+    function card(repo) {
+      var a = document.createElement('a');
+      a.className = 'card repo';
+      a.href = repo.html_url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.setAttribute('data-reveal', '');
+      a.classList.add('is-visible');
+
+      var h = document.createElement('h3');
+      h.textContent = repo.name;
+      a.appendChild(h);
+
+      var p = document.createElement('p');
+      p.textContent = repo.description || '（這個專案沒有填寫描述）';
+      a.appendChild(p);
+
+      var meta = document.createElement('p');
+      meta.className = 'repo-meta';
+      var bits = [];
+      if (repo.language) bits.push(repo.language);
+      if (repo.stargazers_count) bits.push('★ ' + repo.stargazers_count);
+      if (repo.pushed_at) bits.push('更新 ' + fmtDate(repo.pushed_at));
+      meta.textContent = bits.join(' · ');
+      a.appendChild(meta);
+
+      return a;
+    }
+
+    fetch('https://api.github.com/users/' + user + '/repos?sort=pushed&per_page=100')
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (list) {
+        if (!Array.isArray(list)) throw new Error('格式錯誤');
+        var repos = list
+          .filter(function (r) {
+            return !r.fork && !r.archived && skip.indexOf(r.name) === -1;
+          })
+          .slice(0, 9);
+
+        if (!repos.length) throw new Error('沒有可顯示的專案');
+
+        grid.innerHTML = '';
+        repos.forEach(function (r) {
+          grid.appendChild(card(r));
+        });
+        grid.removeAttribute('aria-busy');
+      })
+      .catch(function (err) {
+        grid.removeAttribute('aria-busy');
+        if (state) {
+          state.innerHTML =
+            '暫時讀不到 GitHub（' + err.message + '），可直接到 ' +
+            '<a href="https://github.com/thomaswan564?tab=repositories" rel="noopener">GitHub 查看</a>。';
+        }
+      });
+  })();
+</script>
 </body>
 </html>
