@@ -4,36 +4,65 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QR Code 生成器 — Thomas Wan</title>
-  <meta name="description" content="免費線上的 QR Code 生成器：網址、WiFi、純文字，一鍵生成。" />
+  <meta name="description" content="免費線上的 QR Code 生成器：網址、WiFi、純文字，一鍵生成並下載 PNG，純前端不上傳任何資料。" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/assets/site.css" />
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
-    .tool {
-      width: 100%;
-      max-width: 380px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13.5px; }
+    .field .hint { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
+    #inputs { display: grid; gap: 12px; margin-bottom: 16px; }
+    .tool-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .qr-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 340px;
+      text-align: center;
     }
-    .tool h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px; }
-    .tool .sub { color: var(--text-2); font-size: 14px; margin-bottom: 20px; }
-    .tool .field { display: grid; gap: 6px; margin-bottom: 12px; }
-    #inputs { display: grid; gap: 10px; margin-bottom: 14px; }
-    #inputs input, #inputs select { margin: 0; }
-    .hint { font-size: 12px; color: var(--text-2); }
-    #qrcode { display: flex; justify-content: center; margin-top: 20px; }
-    #qrcode img, #qrcode canvas { border-radius: 10px; background: #fff; padding: 10px; }
-    .tool .back { display: inline-block; margin-top: 18px; font-size: 13px; }
-    .tool .btn { width: 100%; justify-content: center; }
+    .qr-preview #qrcode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 240px;
+      min-height: 240px;
+      padding: 12px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .qr-preview #qrcode.is-empty { background: transparent; border-style: dashed; }
+    .qr-preview #qrcode img,
+    .qr-preview #qrcode canvas { display: block; border-radius: 8px; }
+    .qr-empty { color: var(--text-2); font-size: 14px; max-width: 28ch; }
+
+    .tip-list .card p { margin-top: 6px; }
   </style>
 </head>
 <body>
-<nav class="crumbs" aria-label="路徑" style="position:fixed;top:0;left:0;right:0;padding:14px 24px;z-index:10">
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="site">
+  <nav class="nav" aria-label="主選單">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
+    <ul>
+      <li class="hide-sm"><a href="/#about">關於我</a></li>
+      <li class="hide-sm"><a href="/#projects">作品展示</a></li>
+      <li><a href="/original">原創項目</a></li>
+      <li class="hide-sm"><a href="/share">轉載項目</a></li>
+      <li><a href="/contact">聯絡方式</a></li>
+      <li><a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" title="網站倉庫">GitHub</a></li>
+      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
+    </ul>
+  </nav>
+</header>
+
+<nav class="crumbs" aria-label="路徑">
   <ol>
     <li><a href="/">首頁</a></li>
     <li><a href="/original">原創項目</a></li>
@@ -41,80 +70,230 @@
   </ol>
 </nav>
 
-<main class="tool" data-reveal>
-  <h1>QR Code 生成器</h1>
-  <p class="sub">選類型、填資料，一鍵生成可掃描的 QR Code。</p>
+<main id="main">
+  <section class="hero" style="padding-bottom:20px">
+    <span class="eyebrow" data-reveal>Tool</span>
+    <h1 data-reveal>QR Code 生成器</h1>
+    <p class="lede" data-reveal>輸入網址、WiFi 或任何文字，即時生成 QR Code 並下載 PNG。全部在瀏覽器完成，不會上傳到伺服器。</p>
+    <div class="hero-meta" style="justify-content:center;margin-top:22px" data-reveal>
+      <span>免費</span><span>·</span><span>免註冊</span><span>·</span><span>不上傳資料</span><span>·</span><span>可下載 PNG</span>
+    </div>
+  </section>
 
-  <div class="field">
-    <label for="type">類型</label>
-    <select id="type" onchange="switchType()">
-      <option value="url">網址</option>
-      <option value="wifi">WiFi</option>
-      <option value="text">純文字</option>
-    </select>
-  </div>
+  <section class="block" style="border-top:0;padding-top:8px">
+    <div class="grid grid-2" style="align-items:start">
+      <div class="card" data-reveal>
+        <h3 style="margin-bottom:14px">設定內容</h3>
 
-  <div id="inputs"></div>
+        <div class="field">
+          <label for="type">類型</label>
+          <select id="type">
+            <option value="url">網址（URL）</option>
+            <option value="wifi">WiFi 網絡</option>
+            <option value="text">純文字</option>
+          </select>
+        </div>
 
-  <button class="btn btn-primary" onclick="generateQR()">生成 QR Code</button>
+        <div id="inputs"></div>
 
-  <div id="qrcode"></div>
+        <div class="tool-actions">
+          <button class="btn btn-primary" id="generateBtn" type="button">生成 QR Code</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">清除</button>
+        </div>
+        <p style="margin-top:12px;font-size:12.5px;color:var(--text-2)">
+          按 Enter 也可以生成；內容越長，QR Code 越密，建議控制在 300 字以內。
+        </p>
+      </div>
 
-  <a class="back" href="/original">← 返回原創項目</a>
+      <div class="card qr-preview" data-reveal>
+        <div id="qrcode" class="is-empty" aria-live="polite"></div>
+        <p class="qr-empty" id="qrHint">生成後會在這裡顯示 QR Code</p>
+        <div class="tool-actions" style="justify-content:center">
+          <button class="btn btn-ghost" id="downloadBtn" type="button" disabled>下載 PNG</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 data-reveal>使用說明</h2>
+    <p class="sub" data-reveal>三個步驟完成，不需要安裝任何東西。</p>
+    <div class="grid grid-3 tip-list">
+      <article class="card" data-reveal>
+        <h3>1. 選類型</h3>
+        <p>網址用「URL」；想讓別人掃碼連 WiFi 選「WiFi」，填 SSID、密碼與加密方式。</p>
+      </article>
+      <article class="card" data-reveal>
+        <h3>2. 生成並檢查</h3>
+        <p>按「生成 QR Code」，先用手機掃一次確認內容正確，再拿去印刷或貼出。</p>
+      </article>
+      <article class="card" data-reveal>
+        <h3>3. 下載 PNG</h3>
+        <p>按「下載 PNG」儲存圖片，尺寸約 220×220，放大印製時請保持正方形比例。</p>
+      </article>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:16px">
+      <article class="card" data-reveal>
+        <h3>WiFi 格式說明</h3>
+        <p>產生的內容格式為 <code class="inline">WIFI:T:WPA;S:SSID;P:密碼;;</code>，iOS 與 Android 相機都可直接辨識並詢問是否連線。</p>
+      </article>
+      <article class="card" data-reveal>
+        <h3>私隱</h3>
+        <p>所有計算都在你的瀏覽器內完成（使用 qrcode.js），內容與 WiFi 密碼都不會傳到任何伺服器。</p>
+      </article>
+    </div>
+  </section>
 </main>
 
+<footer class="site">
+  <p>&copy; <span id="currentYear"></span> Thomas Wan · 保留所有權利</p>
+  <p style="margin-top:8px"><a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/qrcode-generator/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
+</footer>
+
+<button class="back-to-top" aria-label="回到頂端">↑</button>
+<script src="/assets/site.js"></script>
 <script>
   var currentType = 'url';
 
-  function switchType() {
-    currentType = document.getElementById('type').value;
-    var container = document.getElementById('inputs');
+  var typeEl = document.getElementById('type');
+  var inputsEl = document.getElementById('inputs');
+  var qrEl = document.getElementById('qrcode');
+  var hintEl = document.getElementById('qrHint');
+  var downloadBtn = document.getElementById('downloadBtn');
 
-    if (currentType === 'url') {
-      container.innerHTML = '<input id="url" placeholder="https://example.com" />';
-    } else if (currentType === 'wifi') {
-      container.innerHTML =
-        '<input id="ssid" placeholder="WiFi 名稱" />' +
-        '<input id="password" placeholder="密碼" />' +
-        '<select id="encryption">' +
-        '<option value="WPA">WPA／WPA2</option>' +
-        '<option value="WEP">WEP</option>' +
-        '<option value="nopass">無密碼</option>' +
-        '</select>' +
-        '<div class="hint">掃碼即可連接 WiFi</div>';
-    } else {
-      container.innerHTML = '<input id="text" placeholder="輸入任意文字" />';
-    }
+  function field(labelText, inputHtml, hintText) {
+    return (
+      '<div class="field">' +
+      '<label>' + labelText + '</label>' +
+      inputHtml +
+      (hintText ? '<span class="hint">' + hintText + '</span>' : '') +
+      '</div>'
+    );
   }
 
-  function generateQR() {
-    var data = '';
+  function renderInputs() {
+    currentType = typeEl.value;
 
     if (currentType === 'url') {
-      data = document.getElementById('url').value;
+      inputsEl.innerHTML = field(
+        '網址',
+        '<input id="url" type="url" placeholder="https://example.com" inputmode="url" />',
+        '建議包含 https://，掃碼後會直接開啟。'
+      );
     } else if (currentType === 'wifi') {
-      var ssid = document.getElementById('ssid').value;
-      var password = document.getElementById('password').value;
-      var encryption = document.getElementById('encryption').value;
-      data = 'WIFI:T:' + encryption + ';S:' + ssid + ';P:' + password + ';;';
+      inputsEl.innerHTML =
+        field('網絡名稱（SSID）', '<input id="ssid" placeholder="MyWiFi" />') +
+        field('密碼', '<input id="password" placeholder="留空表示無密碼" />') +
+        field(
+          '加密方式',
+          '<select id="encryption"><option value="WPA">WPA／WPA2／WPA3</option><option value="WEP">WEP</option><option value="nopass">無密碼</option></select>'
+        );
     } else {
-      data = document.getElementById('text').value;
+      inputsEl.innerHTML = field(
+        '文字內容',
+        '<textarea id="text" rows="4" placeholder="任何想放進 QR Code 的文字"></textarea>',
+        '適合備忘、序號或短句。'
+      );
     }
 
-    var box = document.getElementById('qrcode');
-    box.innerHTML = '';
+    clearQR();
+  }
+
+  function clearQR() {
+    qrEl.innerHTML = '';
+    qrEl.classList.add('is-empty');
+    hintEl.textContent = '生成後會在這裡顯示 QR Code';
+    hintEl.style.display = '';
+    downloadBtn.disabled = true;
+  }
+
+  function readValue(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function buildData() {
+    if (currentType === 'url') return readValue('url');
+    if (currentType === 'text') return readValue('text');
+
+    var ssid = readValue('ssid');
+    var password = readValue('password');
+    var encryption = document.getElementById('encryption').value;
+    if (!ssid) return '';
+    return 'WIFI:T:' + encryption + ';S:' + ssid + ';P:' + password + ';;';
+  }
+
+  function generate() {
+    var data = buildData();
+
     if (!data) {
-      box.innerHTML = '<p class="hint">請先填寫內容</p>';
+      clearQR();
+      hintEl.textContent = currentType === 'wifi' ? '請先填寫網絡名稱（SSID）' : '請先填寫內容';
       return;
     }
-    new QRCode(box, { text: data, width: 200, height: 200 });
+
+    qrEl.innerHTML = '';
+    qrEl.classList.remove('is-empty');
+    new QRCode(qrEl, {
+      text: data,
+      width: 220,
+      height: 220,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    hintEl.style.display = 'none';
+    downloadBtn.disabled = false;
   }
 
-  switchType();
+  function download() {
+    var canvas = qrEl.querySelector('canvas');
+    var img = qrEl.querySelector('img');
+    var url = '';
+
+    if (canvas) url = canvas.toDataURL('image/png');
+    else if (img && img.src) url = img.src;
+    if (!url) return;
+
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'qrcode-' + Date.now() + '.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  typeEl.addEventListener('change', renderInputs);
+  document.getElementById('generateBtn').addEventListener('click', generate);
+  document.getElementById('resetBtn').addEventListener('click', clearQR);
+  downloadBtn.addEventListener('click', download);
+
+  inputsEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      generate();
+    }
+  });
+
+  renderInputs();
+
+  /* 支援深層連結：?type=url&q=https://example.com 直接生成 */
+  (function initFromQuery() {
+    var params = new URLSearchParams(location.search);
+    var t = params.get('type');
+    if (t && ['url', 'wifi', 'text'].indexOf(t) !== -1) {
+      typeEl.value = t;
+      renderInputs();
+    }
+    var q = params.get('q');
+    if (!q) return;
+    var target = document.getElementById(currentType === 'text' ? 'text' : 'url');
+    if (target) target.value = q;
+    generate();
+  })();
 </script>
-<footer class="site">
-  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/qrcode-generator/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
-</footer>
-<script src="/assets/site.js"></script>
 </body>
 </html>
