@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCS AI 題庫 — 原創項目 · Thomas Wan</title>
+  <meta name="description" content="為 OCS 網課助手而開發的第三方 AI 題庫：Cloudflare Worker 與本機 Node.js 雙版本，附網頁控制台、多模型投票、語意快取與錯題簿。" />
+  <link rel="icon" href="../../favicon.ico" />
+  <link rel="canonical" href="https://thomaswan.uk/original/ocs-ai-answerer" />
+  <meta property="og:title" content="OCS AI 題庫 — 原創項目" />
+  <meta property="og:description" content="為 OCS 網課助手而開發的 AI 答題後端：Worker／本機雙版本，附部署教學。" />
+  <meta property="og:image" content="https://thomaswan.uk/original/img/ocs-ai-answerer.svg" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --text-2: #6e6e73;
+      --line: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --code-bg: #0c0c0e;
+      --code-text: #e6e6eb;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+      --radius: 20px;
+      color-scheme: light;
+    }
+    body.dark {
+      --bg: #000000;
+      --bg-soft: #0a0a0b;
+      --card: #161618;
+      --text: #f5f5f7;
+      --text-2: #a1a1a6;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #4f9cff;
+      --accent-soft: rgba(79, 156, 255, 0.14);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.5);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 0; background: var(--card); color: var(--text);
+      padding: 12px 18px; border-radius: 0 0 12px 0; z-index: 2000;
+    }
+    .skip:focus { left: 0; }
+
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 15px; }
+    .nav .brand img { width: 22px; height: 22px; border-radius: 6px; }
+    .nav ul { list-style: none; display: flex; gap: 22px; align-items: center; }
+    .nav ul a { color: var(--text-2); font-size: 14px; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+    .dark-mode-toggle {
+      background: none; border: 0; font-size: 17px; cursor: pointer; color: var(--text);
+      width: 36px; height: 36px; border-radius: 10px; line-height: 1;
+    }
+    .dark-mode-toggle:hover { background: var(--accent-soft); }
+    @media (max-width: 720px) { .nav ul li:not(:last-child) { display: none; } }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 88px 0 64px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(40px, 7vw, 68px); line-height: 1.06; letter-spacing: -0.03em;
+      font-weight: 700; margin-bottom: 20px;
+    }
+    .lede {
+      font-size: clamp(17px, 2.4vw, 21px); color: var(--text-2); max-width: 46ch; margin-bottom: 34px;
+    }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      border: 1px solid transparent; transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); text-decoration: none; }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn-ghost:hover { background: var(--accent-soft); text-decoration: none; }
+    .hero-meta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-2); }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-lede { color: var(--text-2); margin-bottom: 32px; max-width: 58ch; }
+    h3 { font-size: 19px; letter-spacing: -0.01em; margin-bottom: 8px; }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card p { color: var(--text-2); font-size: 14.5px; }
+    .card .icon svg { width: 21px; height: 21px; }
+    .card .icon {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); font-size: 18px; margin-bottom: 14px;
+    }
+
+    /* ---------- Compare table ---------- */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; color: var(--text-2); }
+    tr:last-child td { border-bottom: 0; }
+    td strong { font-weight: 600; }
+
+    /* ---------- Tabs ---------- */
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--accent-soft); border-radius: 999px; margin-bottom: 28px; }
+    .tab {
+      border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; font-weight: 600;
+      padding: 9px 20px; border-radius: 999px; cursor: pointer;
+    }
+    .tab[aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .panel[hidden] { display: none; }
+
+    /* ---------- Steps ---------- */
+    .steps { display: flex; flex-direction: column; gap: 26px; }
+    .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; }
+    .step .num {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; margin-top: 2px;
+    }
+    .step h3 { margin-bottom: 4px; }
+    .step p { color: var(--text-2); font-size: 14.5px; margin-bottom: 10px; }
+    .step pre {
+      background: var(--code-bg); color: var(--code-text); border-radius: 14px;
+      padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.55;
+      border: 1px solid var(--line); margin-bottom: 10px;
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+    .shot {
+      width: 100%; border-radius: 14px; border: 1px solid var(--line);
+      box-shadow: var(--shadow); display: block; background: #0c0c0e;
+    }
+    .shot + .cap { margin-top: 8px; }
+    .cap { font-size: 12.5px; color: var(--text-2); }
+
+    .note {
+      border-left: 3px solid var(--accent); background: var(--accent-soft);
+      padding: 14px 16px; border-radius: 0 12px 12px 0; font-size: 14px; color: var(--text);
+    }
+    .note code { background: rgba(0,0,0,0.06); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+    body.dark .note code { background: rgba(255,255,255,0.1); }
+
+    code.inline { background: var(--accent-soft); color: var(--text); padding: 2px 7px; border-radius: 6px; font-size: 13px; }
+
+    /* ---------- FAQ ---------- */
+    details.faq {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    details.faq summary { cursor: pointer; font-weight: 600; font-size: 15.5px; list-style: none; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '＋'; float: right; color: var(--text-2); font-weight: 400; }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq p { margin-top: 10px; color: var(--text-2); font-size: 14.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 24px 60px; text-align: center; color: var(--text-2); font-size: 13.5px; }
+    footer a { color: var(--text-2); text-decoration: underline; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header>
+  <nav class="nav" aria-label="主選單">
+    <a class="brand" href="../../"><img src="../../favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
+    <ul>
+      <li><a href="../../#about">關於我</a></li>
+      <li><a href="../">原創項目</a></li>
+      <li><a href="../../share">轉載項目</a></li>
+      <li><a href="../../contact">聯絡方式</a></li>
+      <li><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">GitHub</a></li>
+      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" style="border-top:0">
+    <span class="eyebrow">原創項目 · OCS 擴充</span>
+    <h1>OCS AI 題庫</h1>
+    <p class="lede">
+      為 <strong>OCS 網課助手</strong> 而開發的第三方 AI 題庫。把「每一題都問 AI」變成一個可自行架設的服務，
+      依循官方 <code class="inline">AnswererWrapper</code> 規格，一行設定即可接入。
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">下載最新版本</a>
+      <a class="btn btn-ghost" href="#deploy">部署教學</a>
+      <a class="btn btn-ghost" href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">查看原始碼</a>
+    </div>
+    <div class="hero-meta">
+      <span>MIT 授權</span>
+      <span>v1.0.6</span>
+      <span>Cloudflare Worker · 本機 Node.js</span>
+      <span>繁體中文 · English</span>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section>
+    <h2>重點功能</h2>
+    <p class="section-lede">不是包一層 API 而已：答案格式、選項亂序、額度控制與錯題分析都有處理。</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18H7a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.6 4.2 4.2 0 0 1 17.5 18Z"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>
+        </div>
+        <h3>兩種部署</h3>
+        <p>Cloudflare Worker 免開機、24 小時運作；或本機 Node.js 零依賴，雙擊即跑。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/></svg>
+        </div>
+        <h3>雙模型通道</h3>
+        <p>預設用 Workers AI 免費模型，毋須 API Key；亦可填自家的 DeepSeek／OpenAI 相容介面。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M7 8h5"/></svg>
+        </div>
+        <h3>網頁控制台</h3>
+        <p>選模型、改提示詞、試答、一鍵複製題庫設定，全部在瀏覽器完成。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 7l3-3M4 7l3 3"/><path d="M20 17H9M20 17l-3-3M20 17l-3 3"/></svg>
+        </div>
+        <h3>選項亂序也對得上</h3>
+        <p>快取按「答案文字」儲存，選項換位、措辭微調（氧氣 → 氧氣（O2））都能正確對應。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.5-3.6"/></svg>
+        </div>
+        <h3>絕不交白卷</h3>
+        <p>模型答不出時強制重問，仍然失敗才給後備答案，並在紀錄中標註讓你知道。</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </div>
+        <h3>額度與錯題</h3>
+        <p>顯示 KV 用量、Workers AI 剩餘 Neurons；錯題簿可按學科／題型統計錯誤率。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section>
+    <h2>選哪一個版本？</h2>
+    <p class="section-lede">功能完全一樣，差別在「要不要開電腦」與「有沒有限額」。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">本機版（Windows）</th><th scope="col">Worker 版（Cloudflare）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>啟動方式</strong></td><td>雙擊 <code class="inline">OCS-AI-Answerer.exe</code></td><td>部署一次，之後毋須理會</td></tr>
+          <tr><td><strong>電腦要開著？</strong></td><td>要，關掉視窗即停</td><td>不用，24 小時運作</td></tr>
+          <tr><td><strong>需要安裝</strong></td><td>不用（已內附 Node）</td><td>需要 Cloudflare 帳號（免費）</td></tr>
+          <tr><td><strong>費用</strong></td><td>只算你 API 的錢</td><td>免費額度：10,000 Neurons／日</td></tr>
+          <tr><td><strong>適合</strong></td><td>偶爾用、想用自己模型</td><td>長期用、多部裝置</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Deploy -->
+  <section id="deploy">
+    <h2>部署教學</h2>
+    <p class="section-lede">以下每一步都是實際操作過的，截圖取自真實執行畫面。</p>
+
+    <div class="tabs" role="tablist" aria-label="部署方式">
+      <button class="tab" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="true">本機版（Windows）</button>
+      <button class="tab" role="tab" id="tab-worker" aria-controls="panel-worker" aria-selected="false" tabindex="-1">Worker 版（Cloudflare）</button>
+    </div>
+
+    <!-- 本機版 -->
+    <div class="panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>下載壓縮檔</h3>
+            <p>到 Releases 下載 <code class="inline">ocs-ai-answerer-local-v1.0.6-win-x64.zip</code>（約 33 MB，已內附 Node 執行環境）。</p>
+            <p><a href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">前往 Releases →</a></p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>解壓並啟動</h3>
+            <p>解壓到任何資料夾（例如 <code class="inline">C:\ocs-ai</code>），雙擊 <code class="inline">OCS-AI-Answerer.exe</code>。</p>
+            <p>會彈出一個命令提示字元視窗，那正是服務本體；<strong>關掉它即停止服務</strong>。</p>
+            <img class="shot" src="./img/terminal-local.png" alt="命令提示字元顯示 OCS AI 題庫本地版已啟動，控制台網址為 127.0.0.1:8787" width="1400" height="380" loading="lazy" />
+            <p class="cap">實際執行畫面：服務啟動後會顯示控制台網址。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>在控制台填 API Key</h3>
+            <p>瀏覽器會自動開啟 <code class="inline">http://127.0.0.1:8787/</code>。填入接口地址、模型名與 API Key，然後按「儲存配置」。</p>
+            <img class="shot" src="./img/console-local.png" alt="本地版控制台：模型來源、生成參數、提示詞、試答與題庫配置卡片" width="1440" height="2000" loading="lazy" />
+            <p class="cap">本地版控制台（深色模式）。</p>
+            <div class="note">
+              想先驗證鏈路、不想花錢？勾選「模擬模式（不調用模型）」，答案會用假資料，用來確認 OCS 能否接通。
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>先試答一題</h3>
+            <p>在「試答」卡片輸入一道題，按「開始試答」。看到答案與耗時就代表模型通道正常。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">5</div>
+          <div>
+            <h3>複製題庫設定並貼進 OCS</h3>
+            <p>在「題庫配置（複製到 OCS）」卡片選擇 <code class="inline">GM_xmlhttpRequest</code>，按「複製配置」。</p>
+            <p>然後到 OCS：<strong>用戶腳本 → OCS 腳本 → 設定 → 答題 → 題庫配置</strong>，貼上並儲存。</p>
+            <pre>[
+  {
+    "name": "AI 題庫（本地）",
+    "url": "http://127.0.0.1:8787/search",
+    "method": "post",
+    "contentType": "json",
+    "type": "GM_xmlhttpRequest",
+    "data": { "title": "${title}", "type": "${type}", "options": "${options}" }
+  }
+]</pre>
+            <div class="note">首次請求若彈出「是否允許跨域」，請勾選「總是允許」。</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">6</div>
+          <div>
+            <h3>重新啟動 OCS 的瀏覽器</h3>
+            <p>題庫設定要重開該瀏覽器才生效。之後開始自動答題即可。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Worker 版 -->
+    <div class="panel" id="panel-worker" role="tabpanel" aria-labelledby="tab-worker" hidden>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>最簡單：網頁上傳單一檔案</h3>
+            <p>下載 <code class="inline">ocs-ai-answerer-worker-v1.0.6.zip</code>，裡面只有一個 <code class="inline">ocs-ai-answerer.worker.js</code>。</p>
+            <p>到 <a href="https://dash.cloudflare.com" rel="noopener">Cloudflare Dashboard</a> → Workers &amp; Pages → Create → Worker → Deploy，然後 Edit code，把整份內容貼上再 Deploy。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>或者用 wrangler 部署（可版本控管）</h3>
+            <pre>cd worker
+npm install -g wrangler
+wrangler login
+
+wrangler kv namespace create OCS_SETTINGS
+# 將輸出的 id 填入 wrangler.toml 的 kv_namespaces.id
+
+wrangler secret put ACCESS_TOKEN
+wrangler deploy</pre>
+            <img class="shot" src="./img/terminal-worker.png" alt="wrangler deploy 輸出：Uploaded、Deployed、schedule 與 Current Version ID" width="1400" height="460" loading="lazy" />
+            <p class="cap">實際部署輸出：完成後會顯示排程與版本 ID。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>設定存取密碼</h3>
+            <p><code class="inline">ACCESS_TOKEN</code> 一定要設，否則任何人都能用你的額度。可用 <code class="inline">wrangler secret put ACCESS_TOKEN</code>，或在 Dashboard 的 Settings → Variables and Secrets 新增 Secret。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>開啟控制台並登入</h3>
+            <p>打開 <code class="inline">https://&lt;你的網域&gt;/</code>，貼上剛才設定的 <code class="inline">ACCESS_TOKEN</code> 即可登入。</p>
+            <img class="shot" src="./img/console-worker.png" alt="Worker 版控制台登入畫面：輸入 ACCESS_TOKEN 後連接" width="1440" height="1100" loading="lazy" />
+            <p class="cap">Worker 版控制台：先貼上 ACCESS_TOKEN。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">5</div>
+          <div>
+            <h3>複製題庫設定，貼進 OCS</h3>
+            <p>控制台的「題庫配置」卡片會按你的網域與 token 自動產生設定，選 <code class="inline">GM_xmlhttpRequest</code> → 複製 → 貼到 OCS 題庫配置 → 重開瀏覽器。</p>
+            <div class="note">
+              建議同時在 Dashboard 綁定 KV（變數名 <code class="inline">OCS_SETTINGS</code>），否則設定的保存時間較短。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OCS integration -->
+  <section>
+    <h2>接入 OCS 的關鍵</h2>
+    <p class="section-lede">九成問題都出在這一步：務必用 <code class="inline">GM_xmlhttpRequest</code>，不要用 <code class="inline">fetch</code>。</p>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>為什麼不用 fetch</h3>
+        <p>頁面的 CORS 與 CSP（connect-src）會攔截請求，症狀是 <code class="inline">TypeError: Failed to fetch</code>，而且請求根本沒有送出。改用 <code class="inline">GM_xmlhttpRequest</code> 由腳本管理器代發，可繞開限制。</p>
+      </article>
+      <article class="card">
+        <h3>貼哪裡</h3>
+        <p><strong>用戶腳本 → OCS 腳本 → 設定 → 答題 → 題庫配置</strong>。貼上後要<strong>重新啟動該瀏覽器</strong>，設定才會載入。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2>常見問題</h2>
+    <details class="faq">
+      <summary>雙擊 exe 沒反應，或彈出 SmartScreen 警告</summary>
+      <p>因為啟動器沒有數位簽章，Windows 會提示「未知發行者」。點「更多資訊 → 仍要執行」即可，原始碼在 GitHub 可自行檢查。若視窗一閃即逝，多數是防毒軟件攔截了內附的 <code class="inline">node.exe</code>。</p>
+    </details>
+    <details class="faq">
+      <summary>OCS 顯示「無法選擇，可能是題庫答案錯誤」</summary>
+      <p>通常是答案格式與選項對不上。到控制台把「答案格式」改為 <code class="inline">text</code>（回選項原文），或更新到最新版本——舊版對「選項擠成一行」與「判斷題」處理不完整。</p>
+    </details>
+    <details class="faq">
+      <summary>Worker 版收到 Cloudflare 的 KV 額度警告</summary>
+      <p>免費 KV 每日 1,000 次寫入。控制台的「KV 用量 · 清理」可查看今日寫入、一鍵清理，並設定自動清理天數；用量真的很大時可關閉「記錄答題」，或改用本機版。</p>
+    </details>
+    <details class="faq">
+      <summary>Workers AI 免費額度還剩多少？</summary>
+      <p>控制台「Workers AI 免費額度」卡片會顯示今日已用與剩餘 Neurons（每日 10,000，UTC 00:00 重置）。查詢需要填 Cloudflare 帳號 ID 與具備 Account Analytics: Read 權限的 Token。</p>
+    </details>
+    <details class="faq">
+      <summary>會不會被學校偵測、有沒有風險？</summary>
+      <p>本專案只是把題目送去模型並回傳答案，不會修改平台資料。但 AI 答案不保證正確，使用與否、後果自負；請自行衡量並遵守所屬學校的學術規範與平台條款。</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; <span id="year"></span> Thomas Wan · 保留所有權利</p>
+  <p style="margin-top:8px">
+    <a href="../">← 返回原創項目</a> ·
+    <a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">GitHub</a> ·
+    <a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a>
+  </p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 深色模式：沿用全站 localStorage 設定
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+  }
+  if (localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+
+  // Tabs（鍵盤可用）
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  function selectTab(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(next);
+    });
+  });
+</script>
+</body>
+</html>
