@@ -1,31 +1,49 @@
 # Contact form email setup
 
-The contact form is handled by the Cloudflare Pages Function at
-`/api/contact`. It verifies the Turnstile token server-side and sends the
+The contact form posts to the Cloudflare Pages Function at `/api/contact`.
+The Function verifies the Turnstile token server-side and then sends the
 message through Resend.
 
 ## Cloudflare Pages variables
 
-In the Pages project, open **Settings > Environment variables** and add these
-variables for both Preview and Production as appropriate:
+Pages project → **Settings → Variables and Secrets**. Add for **Production**
+(and Preview if you test there):
 
-- `TURNSTILE_SECRET_KEY`: the secret key for the Turnstile widget used in
-  `contact/index.html`.
-- `RESEND_API_KEY`: a Resend API key with permission to send mail.
-- `CONTACT_TO_EMAIL`: the mailbox that should receive contact messages, for
-  example `report@thomaswan.uk`.
-- `CONTACT_FROM_EMAIL`: a verified sender, for example
-  `Website contact <contact@thomaswan.uk>`.
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `TURNSTILE_SECRET_KEY` | ✅ | Secret key matching the widget sitekey in `contact/index.html` |
+| `RESEND_API_KEY` | ✅ | Resend key with send permission. Store as a **Secret** |
+| `CONTACT_TO_EMAIL` | ✅ | Inbox that receives messages, e.g. `report@thomaswan.uk` |
+| `CONTACT_FROM_EMAIL` | optional | Verified sender, e.g. `Website <no-reply@thomaswan.uk>`. Defaults to `onboarding@resend.dev` |
 
-`RESEND_API_KEY` and `TURNSTILE_SECRET_KEY` must be stored as encrypted
-secrets. Do not put either value in HTML or client-side JavaScript.
+Never put any of these values in HTML or client-side JavaScript.
 
 ## Resend
 
-Add and verify the sending domain in Resend before setting
-`CONTACT_FROM_EMAIL`. The sender domain must be verified or Resend will reject
-the request.
+1. Add the sending domain (e.g. `thomaswan.uk`) in Resend and finish DNS
+   verification (SPF + DKIM).
+2. Create an API key and put it in `RESEND_API_KEY` as a Secret.
+3. Set `CONTACT_FROM_EMAIL` to an address on that verified domain.
+   Using `onboarding@resend.dev` only works for sending to the Resend account
+   owner's own address.
 
-After adding the variables, redeploy the Pages project. A successful form
-submission returns `{ "ok": true }`; invalid or expired Turnstile tokens are
-rejected by the Function.
+## Behaviour
+
+- Honeypot field `website` must be empty (bots fill it → rejected with 400).
+- Limits: name ≤ 80 chars, email ≤ 254, message ≤ 5000.
+- The email is sent as **HTML + plain text**, `Reply-To` is the visitor's
+  address, and the subject is `【網站聯絡】<name>`.
+- Success returns `{ "ok": true, "id": "<resend-id>" }`.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `郵件服務尚未完成設定` (500) | One of the required variables is missing | Add the variables, then redeploy |
+| `人機驗證已失效` (400) | Token expired / wrong sitekey-secret pair | Check that the sitekey and `TURNSTILE_SECRET_KEY` belong to the same widget |
+| `郵件服務憑證無效` (502) | Resend rejected the API key (401/403) | Re-issue the key |
+| `寄件人或收件人設定有誤` (502) | Sender domain unverified, or invalid address (400/422) | Verify the domain in Resend and match `CONTACT_FROM_EMAIL` |
+| Nothing arrives | Check Resend → **Emails** log; also check spam | — |
+
+After changing variables you must redeploy the Pages project for the Function
+to pick them up.
