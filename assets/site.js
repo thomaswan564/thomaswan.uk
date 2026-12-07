@@ -25,6 +25,12 @@
     var items = document.querySelectorAll('[data-reveal]');
     if (!items.length) return;
 
+    /* 需要靜態畫面（截圖、列印）時可用 ?noanim=1 直接顯示 */
+    if (location.search.indexOf('noanim') !== -1) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+
     if (!('IntersectionObserver' in window)) {
       items.forEach(function (el) { el.classList.add('is-visible'); });
       return;
