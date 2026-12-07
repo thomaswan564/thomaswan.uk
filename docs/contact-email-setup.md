@@ -47,3 +47,19 @@ Never put any of these values in HTML or client-side JavaScript.
 
 After changing variables you must redeploy the Pages project for the Function
 to pick them up.
+
+## 收不到信？先看這幾項
+
+1. **收件地址是什麼**：GET /api/contact 會回傳遮罩後的信箱（例如 	***@qq.com）。
+   確認 CONTACT_TO_EMAIL 就是你想收信的信箱。
+2. **垃圾郵件**：QQ／163 等郵箱對陌生寄件人較嚴格，先找垃圾郵件匣並設為白名單。
+3. **查 Resend 記錄**：Resend Dashboard → **Emails**，可看到每封信的
+   delivered / ounced / complained 狀態。用 **Sending access** 權限的 Key
+   無法透過 API 查（會回 401），Dashboard 仍看得到。
+4. **SPF**：	homaswan.uk 的 SPF 目前沒有包含 Resend，建議改成：
+   `
+   v=spf1 include:_spf.mx.cloudflare.net include:_spf.resend.com ~all
+   `
+   DKIM（esend._domainkey）已存在，補上 SPF 可明顯改善送達率。
+5. **DMARC 重複**：_dmarc.thomaswan.uk 有兩筆 TXT，屬於無效設定，建議只保留一筆
+   （=DMARC1; p=none; rua=mailto:...）。

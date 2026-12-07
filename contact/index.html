@@ -122,6 +122,7 @@
           <div class="tick" aria-hidden="true">✓</div>
           <h3>訊息已送出</h3>
           <p style="color:var(--text-2);margin-top:8px">多謝你的聯絡，我會盡快回覆（通常一兩天內）。</p>
+          <p id="sentMeta" style="color:var(--text-2);font-size:12px;margin-top:10px"></p>
           <button class="btn btn-ghost" type="button" id="againBtn" style="margin-top:16px">再寫一封</button>
         </div>
       </div>
@@ -299,6 +300,13 @@
       if (!res.ok) throw new Error(data.error || '送出失敗，請稍後再試');
 
       localStorage.setItem('lastSubmitTime', String(Date.now()));
+
+      var meta = document.getElementById('sentMeta');
+      var bits = [];
+      if (data.id) bits.push('追蹤編號：' + data.id);
+      if (data.delivery) bits.push('狀態：' + data.delivery);
+      meta.textContent = bits.join(' · ');
+
       form.hidden = true;
       sentPanel.hidden = false;
       sentPanel.focus && sentPanel.focus();
