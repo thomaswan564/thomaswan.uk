@@ -134,7 +134,7 @@
     }
 
     /* ---------- Compare table ---------- */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+    .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
     table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
     th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; color: var(--text-2); }
@@ -153,7 +153,8 @@
 
     /* ---------- Steps ---------- */
     .steps { display: flex; flex-direction: column; gap: 26px; }
-    .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; }
+    .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; }
+    .step > div { min-width: 0; }
     .step .num {
       width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
       background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; margin-top: 2px;
@@ -167,7 +168,7 @@
       font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
     }
     .shot {
-      width: 100%; border-radius: 14px; border: 1px solid var(--line);
+      width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line);
       box-shadow: var(--shadow); display: block; background: #0c0c0e;
     }
     .shot + .cap { margin-top: 8px; }
@@ -196,6 +197,7 @@
     footer { border-top: 1px solid var(--line); padding: 40px 24px 60px; text-align: center; color: var(--text-2); font-size: 13.5px; }
     footer a { color: var(--text-2); text-decoration: underline; }
 
+    img { max-width: 100%; height: auto; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -351,7 +353,7 @@
           <div>
             <h3>在控制台填 API Key</h3>
             <p>瀏覽器會自動開啟 <code class="inline">http://127.0.0.1:8787/</code>。填入接口地址、模型名與 API Key，然後按「儲存配置」。</p>
-            <img class="shot" src="./img/console-local.png" alt="本地版控制台：模型來源、生成參數、提示詞、試答與題庫配置卡片" width="1440" height="2000" loading="lazy" />
+            <img class="shot" src="./img/console-local.png" alt="本地版控制台：模型來源、生成參數、提示詞、試答與題庫配置卡片" width="1440" height="1700" loading="lazy" />
             <p class="cap">本地版控制台（深色模式）。</p>
             <div class="note">
               想先驗證鏈路、不想花錢？勾選「模擬模式（不調用模型）」，答案會用假資料，用來確認 OCS 能否接通。
