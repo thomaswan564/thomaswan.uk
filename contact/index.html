@@ -187,7 +187,18 @@
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
     s.async = true;
     s.defer = true;
+    s.onerror = function () {
+      submitHint.textContent = '人機驗證載入失敗，請關閉廣告攔截器後重新整理';
+    };
     document.head.appendChild(s);
+
+    // 8 秒後仍未渲染出 widget，提示使用者
+    setTimeout(function () {
+      var box = document.querySelector('.cf-turnstile');
+      if (box && !box.querySelector('iframe')) {
+        submitHint.textContent = '人機驗證未載入，請重新整理頁面再試';
+      }
+    }, 8000);
   });
 
   /* ---------- 字數 ---------- */
