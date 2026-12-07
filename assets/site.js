@@ -47,6 +47,16 @@
       }
       io.observe(el);
     });
+
+    /* 保險：若觀察器因任何原因沒觸發，1.5 秒後直接顯示，避免內容一直隱形 */
+    setTimeout(function () {
+      items.forEach(function (el) {
+        if (!el.classList.contains('is-visible')) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 1.2) el.classList.add('is-visible');
+        }
+      });
+    }, 1500);
   }
 
   /* ---- 進度條：進入視窗後才跑 ---- */
