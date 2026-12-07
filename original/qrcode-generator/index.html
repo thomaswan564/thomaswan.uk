@@ -1,161 +1,108 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR Code 生成器</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code 生成器 — Thomas Wan</title>
+  <meta name="description" content="免費線上的 QR Code 生成器：網址、WiFi、純文字，一鍵生成。" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/site.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    :root {
-      --bg: #f5f5f7;
-      --card: #ffffff;
-      --text: #1d1d1f;
-      --sub: #6e6e73;
-      --accent: #0071e3;
-      --border: #e5e5ea;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .card {
+    body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+    .tool {
+      width: 100%;
+      max-width: 380px;
       background: var(--card);
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      width: 320px;
-      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
     }
-
-    h2 {
-      margin: 0 0 15px;
-      font-weight: 600;
-    }
-
-    select, input {
-      width: 100%;
-      padding: 10px;
-      margin-top: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(0,113,227,0.2);
-    }
-
-    button {
-      width: 100%;
-      margin-top: 15px;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent);
-      color: white;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    button:hover {
-      opacity: 0.9;
-    }
-
-    #qrcode {
-      margin-top: 20px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--sub);
-      margin-top: 5px;
-    }
+    .tool h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .tool .sub { color: var(--text-2); font-size: 14px; margin-bottom: 20px; }
+    .tool .field { display: grid; gap: 6px; margin-bottom: 12px; }
+    #inputs { display: grid; gap: 10px; margin-bottom: 14px; }
+    #inputs input, #inputs select { margin: 0; }
+    .hint { font-size: 12px; color: var(--text-2); }
+    #qrcode { display: flex; justify-content: center; margin-top: 20px; }
+    #qrcode img, #qrcode canvas { border-radius: 10px; background: #fff; padding: 10px; }
+    .tool .back { display: inline-block; margin-top: 18px; font-size: 13px; }
+    .tool .btn { width: 100%; justify-content: center; }
   </style>
 </head>
 <body>
+<main class="tool" data-reveal>
+  <h1>QR Code 生成器</h1>
+  <p class="sub">選類型、填資料，一鍵生成可掃描的 QR Code。</p>
 
-<div class="card">
-  <h2>QR Code</h2>
-
-  <select id="type" onchange="switchType()">
-    <option value="url">URL</option>
-    <option value="wifi">WiFi</option>
-    <option value="text">文本</option>
-  </select>
+  <div class="field">
+    <label for="type">類型</label>
+    <select id="type" onchange="switchType()">
+      <option value="url">網址</option>
+      <option value="wifi">WiFi</option>
+      <option value="text">純文字</option>
+    </select>
+  </div>
 
   <div id="inputs"></div>
 
-  <button onclick="generateQR()">生成二维码</button>
+  <button class="btn btn-primary" onclick="generateQR()">生成 QR Code</button>
 
   <div id="qrcode"></div>
-</div>
+
+  <a class="back" href="/original">← 返回原創項目</a>
+</main>
 
 <script>
-let currentType = 'url';
+  var currentType = 'url';
 
-function switchType() {
-  currentType = document.getElementById('type').value;
-  const container = document.getElementById('inputs');
+  function switchType() {
+    currentType = document.getElementById('type').value;
+    var container = document.getElementById('inputs');
 
-  if (currentType === 'url') {
-    container.innerHTML = '<input id="url" placeholder="https://example.com">';
-  } else if (currentType === 'wifi') {
-    container.innerHTML = `
-      <input id="ssid" placeholder="WiFi 名称">
-      <input id="password" placeholder="密码">
-      <select id="encryption">
-        <option value="WPA">WPA/WPA2</option>
-        <option value="WEP">WEP</option>
-        <option value="nopass">无密码</option>
-      </select>
-      <div class="hint">扫码即可连接 WiFi</div>
-    `;
-  } else {
-    container.innerHTML = '<input id="text" placeholder="输入任意文本">';
-  }
-}
-
-function generateQR() {
-  let data = '';
-
-  if (currentType === 'url') {
-    data = document.getElementById('url').value;
-  } else if (currentType === 'wifi') {
-    const ssid = document.getElementById('ssid').value;
-    const password = document.getElementById('password').value;
-    const encryption = document.getElementById('encryption').value;
-    data = `WIFI:T:${encryption};S:${ssid};P:${password};;`;
-  } else {
-    data = document.getElementById('text').value;
+    if (currentType === 'url') {
+      container.innerHTML = '<input id="url" placeholder="https://example.com" />';
+    } else if (currentType === 'wifi') {
+      container.innerHTML =
+        '<input id="ssid" placeholder="WiFi 名稱" />' +
+        '<input id="password" placeholder="密碼" />' +
+        '<select id="encryption">' +
+        '<option value="WPA">WPA／WPA2</option>' +
+        '<option value="WEP">WEP</option>' +
+        '<option value="nopass">無密碼</option>' +
+        '</select>' +
+        '<div class="hint">掃碼即可連接 WiFi</div>';
+    } else {
+      container.innerHTML = '<input id="text" placeholder="輸入任意文字" />';
+    }
   }
 
-  document.getElementById('qrcode').innerHTML = '';
-  new QRCode(document.getElementById('qrcode'), {
-    text: data,
-    width: 200,
-    height: 200
-  });
-}
+  function generateQR() {
+    var data = '';
 
-switchType();
+    if (currentType === 'url') {
+      data = document.getElementById('url').value;
+    } else if (currentType === 'wifi') {
+      var ssid = document.getElementById('ssid').value;
+      var password = document.getElementById('password').value;
+      var encryption = document.getElementById('encryption').value;
+      data = 'WIFI:T:' + encryption + ';S:' + ssid + ';P:' + password + ';;';
+    } else {
+      data = document.getElementById('text').value;
+    }
+
+    var box = document.getElementById('qrcode');
+    box.innerHTML = '';
+    if (!data) {
+      box.innerHTML = '<p class="hint">請先填寫內容</p>';
+      return;
+    }
+    new QRCode(box, { text: data, width: 200, height: 200 });
+  }
+
+  switchType();
 </script>
-
+<script src="/assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="QR Code 生成器封面">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101828"/>
+      <stop offset="100%" stop-color="#0a0f1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg2)"/>
+  <g opacity="0.08" stroke="#ffffff">
+    <path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800"/>
+  </g>
+  <g font-family="-apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+    <text x="88" y="150" fill="#8fb4ff" font-size="26" letter-spacing="6">ORIGINAL PROJECT</text>
+    <text x="88" y="300" fill="#ffffff" font-size="84" font-weight="700" letter-spacing="-1">QR Code 生成器</text>
+    <text x="88" y="372" fill="#c7d2e6" font-size="30">網址、WiFi、純文字，一鍵生成</text>
+  </g>
+  <g transform="translate(820 300)" fill="#ffffff">
+    <rect x="0" y="0" width="60" height="60" rx="10"/>
+    <rect x="80" y="0" width="60" height="60" rx="30"/>
+    <rect x="0" y="80" width="60" height="60" rx="30"/>
+    <rect x="80" y="80" width="26" height="26" rx="6"/>
+    <rect x="114" y="80" width="26" height="26" rx="6"/>
+    <rect x="80" y="114" width="26" height="26" rx="6"/>
+    <rect x="114" y="114" width="26" height="26" rx="6"/>
+    <rect x="0" y="160" width="60" height="60" rx="10"/>
+    <rect x="80" y="160" width="60" height="26" rx="6"/>
+    <rect x="80" y="194" width="26" height="26" rx="6"/>
+  </g>
+  <g transform="translate(88 560)" font-family="-apple-system, sans-serif">
+    <rect width="210" height="60" rx="30" fill="#4f8cff"/>
+    <text x="105" y="39" text-anchor="middle" fill="#fff" font-size="24" font-weight="600">免費 · 免安裝</text>
+    <rect x="232" y="0" width="230" height="60" rx="30" fill="none" stroke="#3c4a63" stroke-width="2"/>
+    <text x="347" y="39" text-anchor="middle" fill="#c7d2e6" font-size="24">thomaswan.uk</text>
+  </g>
+</svg>

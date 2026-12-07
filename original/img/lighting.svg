@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="WiFi 控制機頂燈系統封面">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141026"/><stop offset="100%" stop-color="#1d1440"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g2)"/>
+  <g opacity="0.08" stroke="#fff"><path d="M0 200H1200M0 400H1200M0 600H1200M300 0V800M600 0V800M900 0V800"/></g>
+  <g font-family="-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif">
+    <text x="88" y="140" fill="#b9a6ff" font-size="24" letter-spacing="6">OBS · WiFi</text>
+    <text x="88" y="250" fill="#fff" font-size="72" font-weight="700">機頂燈控制系統</text>
+    <text x="88" y="316" fill="#cfc6e6" font-size="28">拍攝狀態自動顯示 · 多機同步</text>
+  </g>
+  <g transform="translate(840 400)" fill="none" stroke="#a78bfa" stroke-width="8" stroke-linecap="round">
+    <circle cx="120" cy="120" r="96"/>
+    <path d="M120 40v40M120 200v0M40 120h0M200 120h0"/>
+    <circle cx="120" cy="120" r="34" fill="#a78bfa" stroke="none"/>
+  </g>
+</svg>
