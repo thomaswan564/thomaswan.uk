@@ -188,11 +188,8 @@
     if (forced && DICT[forced]) return forced;
     const saved = localStorage.getItem('lang');
     if (saved && DICT[saved]) return saved;
-    const nav = (navigator.language || '').toLowerCase();
-    if (nav.startsWith('ja')) return 'ja';
-    if (nav === 'zh-cn' || nav.startsWith('zh-hans')) return 'zh-CN';
-    if (nav.startsWith('zh')) return 'zh-HK';
-    if (nav.startsWith('en')) return 'en';
+    // 預設一律繁體中文（香港）；只有使用者主動切換或 ?lang= 才改變，
+    // 避免英文瀏覽器看到「半翻譯」的頁面。
     return DEFAULT;
   }
 
