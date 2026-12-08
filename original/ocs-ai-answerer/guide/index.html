@@ -14,7 +14,7 @@
     .stage { position: sticky; top: 96px; height: calc(100vh - 140px); display: flex; align-items: center; justify-content: center; }
     .frame {
       position: relative; width: 100%; max-width: 520px; aspect-ratio: 4 / 5;
-      border-radius: 22px; overflow: hidden;
+      border-radius: 22px; overflow: hidden; isolation: isolate;
       background: linear-gradient(180deg, #12151c, #0b0d12);
       border: 1px solid rgba(255,255,255,.08);
       box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3);
@@ -213,28 +213,28 @@
       </div>
 
       <div class="steps" id="steps">
-        <article class="step" data-panel="1" data-x="78" data-y="20" data-w="46" data-h="7">
+        <article class="step" data-panel="1" data-x="84" data-y="20" data-w="13" data-h="6">
           <span class="num">STEP 01</span>
           <h2>貼上 Access Token</h2>
           <p>打開題庫網址，貼上你的 <code>ACCESS_TOKEN</code>，按「連接」。</p>
           <p class="tip">Token 就是題庫網址 <code>/api/</code> 後面那串，只存在你本機的 localStorage。</p>
         </article>
 
-        <article class="step" data-panel="2" data-x="60" data-y="63" data-w="30" data-h="6">
+        <article class="step" data-panel="2" data-x="52" data-y="60" data-w="30" data-h="6">
           <span class="num">STEP 02</span>
           <h2>複製題庫配置</h2>
           <p>捲到「題庫配置」，按「複製題庫配置」。要圖片題就按「複製帶圖片的題庫配置」。</p>
           <p class="tip">配置已包含 <code>images</code> 的 handler，貼上就能用。</p>
         </article>
 
-        <article class="step" data-panel="3" data-x="46" data-y="47" data-w="42" data-h="9">
+        <article class="step" data-panel="3" data-x="54" data-y="45" data-w="14" data-h="6">
           <span class="num">STEP 03</span>
           <h2>貼進 OCS</h2>
           <p>OCS → 設定 → 答題 → 題庫配置，貼上 JSON 後按「保存」。</p>
           <p class="tip">記得在 OCS 勾選「圖片題優化」，圖片才會以 base64 送出。</p>
         </article>
 
-        <article class="step" data-panel="4" data-x="80" data-y="24" data-w="10" data-h="5">
+        <article class="step" data-panel="4" data-x="86" data-y="23" data-w="10" data-h="5">
           <span class="num">STEP 04</span>
           <h2>開啟圖片題／聽力題</h2>
           <p>在控制台把「圖片題」「聽力題」打開；聽力題需要填 OpenAI 或等 Workers AI 額度。</p>
