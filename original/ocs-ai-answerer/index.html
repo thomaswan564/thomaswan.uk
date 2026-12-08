@@ -208,8 +208,8 @@
     }
     details.faq summary { cursor: pointer; font-weight: 600; font-size: 15.5px; list-style: none; }
     details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after { content: '＋'; float: right; color: var(--text-2); font-weight: 400; }
-    details.faq[open] summary::after { content: '−'; }
+    details.faq summary::after { content: '＋'; float: right; color: var(--text-2); font-weight: 400; transition: transform .25s cubic-bezier(.22,.61,.36,1); }
+    details.faq[open] summary::after { transform: rotate(45deg); }
     details.faq p { margin-top: 10px; color: var(--text-2); font-size: 14.5px; }
 
     footer { border-top: 1px solid var(--line); padding: 40px 24px 60px; text-align: center; color: var(--text-2); font-size: 13.5px; }
@@ -551,6 +551,7 @@ wrangler deploy</pre>
   <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">專案倉庫</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">下載</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/ocs-ai-answerer/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/issues" rel="noopener">回報問題</a></p>
 </footer>
 
+<script src="/assets/site.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -613,6 +614,35 @@ wrangler deploy</pre>
   movePill(tabs[activeIndex], false);
   window.addEventListener('load', () => movePill(tabs[activeIndex], false));
   window.addEventListener('resize', () => movePill(tabs[activeIndex], false));
+
+  // FAQ 展開／收合動畫
+  document.querySelectorAll('details.faq').forEach((d) => {
+    const body = d.querySelector('p');
+    if (!body) return;
+    let busy = false;
+    body.style.overflow = 'hidden';
+    d.addEventListener('toggle', () => {
+      if (busy) return;
+      const open = d.open;
+      const from = open ? 0 : body.offsetHeight;
+      const to = open ? body.scrollHeight : 0;
+      body.style.transition = 'none';
+      body.style.height = from + 'px';
+      body.style.opacity = open ? '0' : '1';
+      requestAnimationFrame(() => {
+        busy = true;
+        body.style.transition = 'height .3s cubic-bezier(.22,.61,.36,1), opacity .25s ease';
+        body.style.height = to + 'px';
+        body.style.opacity = open ? '1' : '0';
+        setTimeout(() => {
+          busy = false;
+          body.style.height = '';
+          body.style.opacity = '';
+          body.style.transition = '';
+        }, 320);
+      });
+    });
+  });
 </script>
 </body>
 </html>
