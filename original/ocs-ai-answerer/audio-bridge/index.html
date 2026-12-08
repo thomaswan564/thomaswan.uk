@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音頻橋接 — OCS AI 題庫子項目 · Thomas Wan</title>
+  <meta name="description" content="為 OCS 網課助手而寫的多平台 userscript：把聽力題的音頻網址補進題目，讓 AI 題庫可以抓取並轉錄。" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  <style>
+    .steps-mini { display: grid; gap: 14px; counter-reset: s; }
+    .steps-mini li { list-style: none; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+    .steps-mini li::before {
+      counter-increment: s; content: counter(s);
+      width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 14px;
+    }
+    .steps-mini li p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+    .badge-demo {
+      display: inline-block; font: 12px/1.5 -apple-system, "Segoe UI", sans-serif;
+      background: rgba(0,0,0,.8); color: #fff; padding: 6px 10px; border-radius: 8px;
+    }
+    .kbd {
+      display: inline-block; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line);
+      background: var(--accent-soft); font-size: 12.5px; font-family: ui-monospace, Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="site">
+  <nav class="nav" aria-label="主選單">
+    <a class="brand" href="/"><img src="/favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
+    <ul>
+      <li class="hide-sm"><a href="/#about">關於我</a></li>
+      <li class="hide-sm"><a href="/#projects">作品展示</a></li>
+      <li><a href="/original">原創項目</a></li>
+      <li class="hide-sm"><a href="/share">轉載項目</a></li>
+      <li><a href="/contact">聯絡方式</a></li>
+      <li><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener" title="專案倉庫">GitHub</a></li>
+      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
+    </ul>
+  </nav>
+</header>
+
+<nav class="crumbs" aria-label="路徑">
+  <ol>
+    <li><a href="/">首頁</a></li>
+    <li><a href="/original">原創項目</a></li>
+    <li><a href="/original/ocs-ai-answerer">OCS AI 題庫</a></li>
+    <li><span aria-current="page">音頻橋接</span></li>
+  </ol>
+</nav>
+
+<main id="main">
+  <section class="hero" style="padding-bottom:20px">
+    <span class="eyebrow" data-reveal>子項目 · Userscript</span>
+    <h1 data-reveal>音頻橋接</h1>
+    <p class="lede" data-reveal>
+      OCS 的題庫接口只傳題目、選項、圖片，<strong>不會傳音頻</strong>。
+      這支 userscript 把聽力題的音頻網址補進題目文字，讓 AI 題庫可以抓取、轉錄、再作答。
+    </p>
+    <div class="cta" data-reveal>
+      <a class="btn btn-primary" href="https://raw.githubusercontent.com/thomaswan564/ocs-ai-answerer/main/userscripts/ocs-audio-bridge.user.js">安裝腳本</a>
+      <a class="btn btn-ghost" href="/original/ocs-ai-answerer">← 回題庫項目</a>
+      <a class="btn btn-ghost" href="https://github.com/thomaswan564/ocs-ai-answerer/blob/main/userscripts/">原始碼</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 data-reveal>為什麼需要它</h2>
+    <p class="sub" data-reveal>OCS 5.0 傳給題庫的欄位只有這些（見 <code class="inline">answer.wrapper.handler.ts</code>）：</p>
+    <div class="card" data-reveal>
+      <pre style="margin:0;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:16px;overflow:auto;font-size:13px">env: {
+  title, options, type,
+  images,              // 圖片題：base64 圖片
+  suggestion_title,    // 圖片換成 [圖片N] 的文字
+  suggestion_options
+}
+// 沒有 audio、audios、audioUrl —— 音頻永遠傳不到題庫</pre>
+    </div>
+    <p class="sub" style="margin-top:20px" data-reveal>
+      所以聽力題（Listen and complete the conversation）如果只看圖片，模型只能猜。
+      這支腳本負責把 <code class="inline">音頻 https://…mp3</code> 補進題目文字。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2 data-reveal>安裝</h2>
+    <p class="sub" data-reveal>兩種方式，任選一種。</p>
+    <div class="grid grid-2">
+      <article class="card" data-reveal>
+        <h3>方法 A：Tampermonkey／腳本貓</h3>
+        <p style="margin-top:8px">在 OCS 使用的瀏覽器安裝腳本管理器，然後開這個連結即可安裝：</p>
+        <p style="margin-top:10px;word-break:break-all">
+          <a href="https://raw.githubusercontent.com/thomaswan564/ocs-ai-answerer/main/userscripts/ocs-audio-bridge.user.js">
+            raw.githubusercontent.com/…/ocs-audio-bridge.user.js
+          </a>
+        </p>
+      </article>
+      <article class="card" data-reveal>
+        <h3>方法 B：OCS 自訂腳本</h3>
+        <p style="margin-top:8px">把檔案內容整份貼進 OCS 的自訂腳本欄位（<code class="inline">// ==UserScript==</code> 區塊可保留）。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 data-reveal>支援平台</h2>
+    <p class="sub" data-reveal>腳本會先認平台，用對應的題目容器選擇器；認不出就用通用規則。</p>
+    <div class="table-wrap" data-reveal>
+      <table>
+        <thead><tr><th>平台</th><th>狀態</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td>超星／學習通</td><td>✅ 內建</td><td>最常用；音頻若在跨域 iframe 會讀不到</td></tr>
+          <tr><td>智慧職教（icve）</td><td>✅ 內建</td><td>—</td></tr>
+          <tr><td>智慧樹</td><td>✅ 內建</td><td>—</td></tr>
+          <tr><td>中國大學 MOOC</td><td>✅ 內建</td><td>—</td></tr>
+          <tr><td>學堂在線</td><td>✅ 內建</td><td>—</td></tr>
+          <tr><td>雨課堂</td><td>✅ 內建</td><td>—</td></tr>
+          <tr><td>其他（*.edu.cn）</td><td>⚙️ 通用規則</td><td>靠文字特徵找題目容器，可能需自行加選擇器</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:16px" data-reveal>
+      要加新平台：編輯腳本頂部 <code class="inline">PLATFORMS</code>，加一筆 <code class="inline">{ id, name, test, selectors }</code> 即可。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2 data-reveal>運作方式</h2>
+    <p class="sub" data-reveal>三個步驟，全自動。</p>
+    <div class="card" data-reveal>
+      <ol class="steps-mini" style="margin:0;padding:0">
+        <li><p><strong>找音頻</strong>：掃 <code class="inline">&lt;audio&gt;</code>、<code class="inline">data-src</code>，並攔 XHR／fetch 的 <code class="inline">.mp3/.m4a/.wav/.ogg</code> 請求，同源 iframe 也會掃。</p></li>
+        <li><p><strong>注入題目</strong>：把 <code class="inline">音頻 https://…mp3</code> 補進題目容器（隱形，不影響閱讀）。</p></li>
+        <li><p><strong>題庫接手</strong>：OCS 送出題目時就帶上音頻網址 → 題庫自動抓取 → Whisper（或你的 OpenAI）轉錄 → 作答。</p></li>
+      </ol>
+    </div>
+    <p class="sub" style="margin-top:20px" data-reveal>
+      右下角會有狀態徽章：
+      <span class="badge-demo">超星／學習通 · ✅ 已注入（1）</span>
+      <br />點徽章或按 <span class="kbd">Alt</span> + <span class="kbd">A</span> 可以手動注入。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2 data-reveal>限制</h2>
+    <div class="grid grid-2">
+      <article class="card" data-reveal>
+        <h3>❌ 音頻在跨域 iframe</h3>
+        <p>瀏覽器同源政策不允許讀其他網域的 iframe，這是硬限制。</p>
+      </article>
+      <article class="card" data-reveal>
+        <h3>⚠️ 防盜鏈</h3>
+        <p>網址抓得到，但 Cloudflare 去下載可能被 403（超星圖床常見）。</p>
+      </article>
+      <article class="card" data-reveal>
+        <h3>▶️ 要先播放</h3>
+        <p>多數平台的播放器要按一下播放才會設定 src。</p>
+      </article>
+      <article class="card" data-reveal>
+        <h3>🔒 題目容器自動偵測</h3>
+        <p>若平台改版找不到題目區塊，可用 <span class="kbd">Alt</span> + <span class="kbd">A</span>，或自行補選擇器。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 data-reveal>驗證是否成功</h2>
+    <p class="sub" data-reveal>答題後打開題庫的 <code class="inline">/last</code>，看 <code class="inline">title</code>：</p>
+    <div class="card" data-reveal>
+      <pre style="margin:0;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:16px;overflow:auto;font-size:13px">"title": "Sally: Hi, Leo … (1) ______.  音頻 https://xxx.mp3"</pre>
+      <p style="margin-top:12px">有 <code class="inline">音頻 https://…</code> 就代表成功；題庫回應會帶 <code class="inline">transcript</code> 與 <code class="inline">audioNote: ok</code>。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <p>&copy; <span id="currentYear"></span> Thomas Wan · 保留所有權利</p>
+  <p style="margin-top:8px"><a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/ocs-ai-answerer/audio-bridge/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
+</footer>
+
+<button class="back-to-top" aria-label="回到頂端">↑</button>
+<script src="/assets/site.js"></script>
+</body>
+</html>
