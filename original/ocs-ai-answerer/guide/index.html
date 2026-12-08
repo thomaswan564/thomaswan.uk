@@ -4,100 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>使用指導 — OCS AI 題庫 · Thomas Wan</title>
-  <meta name="description" content="滾動式使用指導：從控制台貼上 Token、複製題庫配置、貼進 OCS、選模型、開啟圖片題與聽力題。" />
+  <meta name="description" content="滾動式使用指導：連接控制台、選模型、開啟圖片題與聽力題，畫面會隨滾動切換並指出要點的位置。" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/assets/site.css" />
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}.panel{opacity:1!important}</style></noscript>
   <style>
-    /* ---------- 滾動式指導 ---------- */
-    .scrolly { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: start; }
-    .stage { position: sticky; top: 96px; height: calc(100vh - 140px); display: flex; align-items: center; justify-content: center; }
+    .scrolly { position: relative; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 56px; align-items: start; }
+    .stage { position: sticky; top: 92px; height: calc(100vh - 120px); display: flex; align-items: center; justify-content: center; }
     .frame {
-      position: relative; width: 100%; max-width: 520px; aspect-ratio: 4 / 5;
-      border-radius: 22px; overflow: hidden; isolation: isolate;
-      background: linear-gradient(180deg, #12151c, #0b0d12);
-      border: 1px solid rgba(255,255,255,.08);
+      position: relative; width: 100%; max-width: 620px; border-radius: 18px; overflow: hidden; isolation: isolate;
+      background: #0b0d12; border: 1px solid rgba(255,255,255,.1);
       box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3);
     }
     .panel {
-      position: absolute; inset: 0; padding: 22px; color: #e8ebf2;
-      font: 13px/1.55 -apple-system, "Segoe UI", "PingFang TC", sans-serif;
-      opacity: 0; transform: scale(.96) translateY(14px);
-      transition: opacity .55s cubic-bezier(.22,.61,.36,1), transform .55s cubic-bezier(.22,.61,.36,1);
+      position: absolute; inset: 0; opacity: 0; transform: scale(.97);
+      transition: opacity .5s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1);
       pointer-events: none;
     }
-    .panel.active { opacity: 1; transform: none; }
+    .panel.active { opacity: 1; transform: none; position: relative; }
+    .panel img { display: block; width: 100%; height: auto; }
 
-    .p-title { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8b93a5; margin-bottom: 14px; }
-    .p-card { background: #171a21; border: 1px solid #262c37; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .p-label { font-size: 11.5px; color: #8b93a5; margin-bottom: 6px; }
-    .p-input { background: #0f1218; border: 1px solid #2a3140; border-radius: 8px; padding: 9px 11px; color: #aab3c5; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
-    .p-btn { display: inline-block; background: #4f9cff; color: #fff; border-radius: 8px; padding: 8px 16px; font-weight: 600; font-size: 12.5px; }
-    .p-row { display: flex; gap: 8px; align-items: center; }
-    .p-toggle { width: 34px; height: 20px; border-radius: 999px; background: #4f9cff; position: relative; flex: 0 0 auto; }
-    .p-toggle::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
-    .p-toggle.off { background: #2a3140; }
-    .p-toggle.off::after { right: auto; left: 2px; }
-    .p-code { background: #08090c; border: 1px solid #222834; border-radius: 10px; padding: 12px; font-family: ui-monospace, Consolas, monospace; font-size: 11px; line-height: 1.65; color: #9fd7b0; white-space: pre-wrap; }
-    .p-code .k { color: #7fb6ff; }
-    .p-chip { display: inline-block; font-size: 10.5px; border: 1px solid #2a3140; border-radius: 999px; padding: 2px 8px; color: #8b93a5; margin-right: 6px; }
-
-    /* 高亮 + 箭頭 + 點擊效果 */
+    /* 只有點擊效果，沒有箭頭 */
     .hl {
       position: absolute; border-radius: 10px; border: 2px solid #4f9cff;
-      box-shadow: 0 0 0 6px rgba(79,156,255,.14);
-      transition: all .5s cubic-bezier(.22,.61,.36,1); pointer-events: none;
-      opacity: 0;
+      box-shadow: 0 0 0 6px rgba(79,156,255,.16), 0 0 24px rgba(79,156,255,.35);
+      transition: left .45s cubic-bezier(.22,.61,.36,1), top .45s cubic-bezier(.22,.61,.36,1),
+                  width .45s cubic-bezier(.22,.61,.36,1), height .45s cubic-bezier(.22,.61,.36,1), opacity .3s;
+      pointer-events: none; opacity: 0;
     }
     .hl.on { opacity: 1; }
-    .arrow { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-    .arrow path {
-      fill: none; stroke: #4f9cff; stroke-width: 2.5; stroke-linecap: round;
-      stroke-dasharray: 8 7; filter: drop-shadow(0 2px 6px rgba(79,156,255,.5));
-    }
-    .arrow.on path { animation: dash 1.1s linear infinite; }
-    @keyframes dash { to { stroke-dashoffset: -30; } }
-    .arrow-head { fill: #4f9cff; }
     .ripple {
-      position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+      position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
       border: 2px solid #4f9cff; opacity: 0; pointer-events: none;
     }
-    .ripple.go { animation: ripple .9s cubic-bezier(.22,.61,.36,1); }
-    @keyframes ripple {
-      0% { transform: scale(.4); opacity: .9; }
-      100% { transform: scale(2.2); opacity: 0; }
-    }
+    .ripple.go { animation: ripple .95s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes ripple { 0% { transform: scale(.35); opacity: .95; } 100% { transform: scale(2.4); opacity: 0; } }
     .tap {
-      position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
-      background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 6px 16px rgba(0,0,0,.4);
+      position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.45);
       opacity: 0; pointer-events: none;
     }
-    .tap.on { animation: tap .9s cubic-bezier(.22,.61,.36,1) infinite; }
-    @keyframes tap { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.82); opacity: .6; } }
+    .tap.on { animation: tap 1.1s cubic-bezier(.22,.61,.36,1) infinite; }
+    @keyframes tap { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.78); opacity: .65; } }
 
-    /* 步驟區 */
-    .steps { display: grid; gap: 60vh; padding: 8vh 0 14vh; }
+    .steps { display: grid; gap: 58vh; padding: 8vh 0 12vh; }
     .step { max-width: 420px; }
     .step .num { font-size: 12px; letter-spacing: .14em; color: var(--accent); font-weight: 700; }
-    .step h2 { font-size: clamp(22px, 2.4vw, 30px); margin: 8px 0 10px; letter-spacing: -.01em; }
+    .step h2 { font-size: clamp(21px, 2.3vw, 28px); margin: 8px 0 10px; letter-spacing: -.01em; }
     .step p { color: var(--text-2); font-size: 15px; }
     .step .tip { margin-top: 12px; font-size: 13px; color: var(--text-2); border-left: 2px solid var(--accent); padding-left: 12px; }
 
-    /* 進度點 */
-    .rail { position: absolute; right: -28px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+    .rail { position: absolute; right: -26px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
     .rail i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .3s, transform .3s; }
     .rail i.on { background: var(--accent); transform: scale(1.35); }
 
     @media (max-width: 900px) {
-      .scrolly { grid-template-columns: 1fr; gap: 24px; }
+      .scrolly { grid-template-columns: 1fr; gap: 20px; }
       .stage { position: relative; top: 0; height: auto; order: -1; }
-      .frame { aspect-ratio: 3 / 4; }
-      .steps { gap: 48px; padding: 8px 0 40px; }
+      .steps { gap: 44px; padding: 10px 0 40px; }
       .rail { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .panel, .hl, .rail i { transition: none; }
-      .arrow.on path, .ripple.go, .tap.on { animation: none; }
+      .ripple.go, .tap.on { animation: none; }
     }
   </style>
 </head>
@@ -130,82 +99,23 @@
 
 <main id="main">
   <section class="hero" style="padding-bottom:8px">
-    <span class="eyebrow" data-reveal>Guide · 5 步</span>
+    <span class="eyebrow" data-reveal>Guide · 4 步</span>
     <h1 data-reveal>使用指導</h1>
-    <p class="lede" data-reveal>往下滾，畫面會跟著切換，箭頭會指出要點哪裡。</p>
+    <p class="lede" data-reveal>往下滾，畫面會切換到下一步，藍框標出要點的位置。</p>
   </section>
 
   <section class="block" style="padding-top:0">
     <div class="scrolly">
       <div class="stage">
         <div class="frame" id="frame">
-          <!-- 面板 1：控制台登入 -->
           <div class="panel active" data-panel="1">
-            <div class="p-title">Step 01 · 控制台</div>
-            <div class="p-card">
-              <div class="p-label">訪問憑據</div>
-              <div class="p-row">
-                <div class="p-input" style="flex:1">ocs_3534…fd</div>
-                <div class="p-btn" id="t1">連接</div>
-              </div>
-            </div>
-            <div class="p-card">
-              <div class="p-label">模型來源</div>
-              <div class="p-chip">Cloudflare 免費</div><div class="p-chip">自己的 API</div>
-            </div>
+            <img src="/original/ocs-ai-answerer/img/guide-login.png" alt="控制台登入畫面" width="1440" height="1100" />
           </div>
-
-          <!-- 面板 2：複製題庫配置 -->
           <div class="panel" data-panel="2">
-            <div class="p-title">Step 02 · 複製配置</div>
-            <div class="p-card">
-              <div class="p-label">題庫配置（JSON）</div>
-              <div class="p-code">[{
-  <span class="k">"name"</span>: "AI 題庫",
-  <span class="k">"url"</span>: "…/api/&lt;token&gt;/search",
-  <span class="k">"type"</span>: "GM_xmlhttpRequest",
-  <span class="k">"data"</span>: {
-    "title": "${title}",
-    "images": { "handler": "…" }
-  }
-}]</div>
-              <div style="margin-top:10px"><span class="p-btn" id="t2">複製題庫配置</span></div>
-            </div>
-          </div>
-
-          <!-- 面板 3：貼進 OCS -->
-          <div class="panel" data-panel="3">
-            <div class="p-title">Step 03 · OCS 設定</div>
-            <div class="p-card">
-              <div class="p-label">題庫配置</div>
-              <div class="p-input" style="min-height:74px;color:#6f7a8d">貼上剛才複製的 JSON…</div>
-              <div style="margin-top:10px"><span class="p-btn" id="t3">保存</span></div>
-            </div>
-            <div class="p-card">
-              <div class="p-label">答題設定</div>
-              <div class="p-chip">圖片題優化</div><div class="p-chip">自動答題</div>
-            </div>
-          </div>
-
-          <!-- 面板 4：圖片題 / 聽力題 -->
-          <div class="panel" data-panel="4">
-            <div class="p-title">Step 04 · 能力開關</div>
-            <div class="p-card">
-              <div class="p-row" style="justify-content:space-between"><span>圖片題（視覺模型）</span><span class="p-toggle" id="t4"></span></div>
-              <div style="height:12px"></div>
-              <div class="p-row" style="justify-content:space-between"><span>聽力題（音頻轉錄）</span><span class="p-toggle"></span></div>
-            </div>
-            <div class="p-card">
-              <div class="p-label">填空題專用模型</div>
-              <div class="p-input">deepseek-v4-pro</div>
-            </div>
+            <img src="/original/ocs-ai-answerer/img/guide-console.png" alt="控制台主畫面" width="1440" height="1100" />
           </div>
 
           <div class="hl" id="hl"></div>
-          <svg class="arrow" id="arrow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path id="arrowPath" d="" />
-            <polygon class="arrow-head" id="arrowHead" points="0,0 0,0 0,0" />
-          </svg>
           <div class="ripple" id="ripple"></div>
           <div class="tap" id="tap"></div>
         </div>
@@ -213,32 +123,32 @@
       </div>
 
       <div class="steps" id="steps">
-        <article class="step" data-panel="1" data-x="84" data-y="20" data-w="13" data-h="6">
+        <article class="step" data-panel="1" data-x="62" data-y="28.4" data-w="9" data-h="5">
           <span class="num">STEP 01</span>
-          <h2>貼上 Access Token</h2>
+          <h2>連接控制台</h2>
           <p>打開題庫網址，貼上你的 <code>ACCESS_TOKEN</code>，按「連接」。</p>
-          <p class="tip">Token 就是題庫網址 <code>/api/</code> 後面那串，只存在你本機的 localStorage。</p>
+          <p class="tip">Token 是題庫網址 <code>/api/</code> 後面那串，只存在你本機的 localStorage。</p>
         </article>
 
-        <article class="step" data-panel="2" data-x="52" data-y="60" data-w="30" data-h="6">
+        <article class="step" data-panel="2" data-x="14.5" data-y="27.5" data-w="24" data-h="22">
           <span class="num">STEP 02</span>
-          <h2>複製題庫配置</h2>
-          <p>捲到「題庫配置」，按「複製題庫配置」。要圖片題就按「複製帶圖片的題庫配置」。</p>
-          <p class="tip">配置已包含 <code>images</code> 的 handler，貼上就能用。</p>
+          <h2>選模型來源</h2>
+          <p>左邊「模型來源」選 Cloudflare 免費或填自己的 API（地址、模型名、Key）。</p>
+          <p class="tip">用 DeepSeek 就填 <code>https://api.deepseek.com/</code> 與 <code>deepseek-flash</code>。</p>
         </article>
 
-        <article class="step" data-panel="3" data-x="54" data-y="45" data-w="14" data-h="6">
+        <article class="step" data-panel="2" data-x="14.3" data-y="66.7" data-w="12" data-h="3.4">
           <span class="num">STEP 03</span>
-          <h2>貼進 OCS</h2>
-          <p>OCS → 設定 → 答題 → 題庫配置，貼上 JSON 後按「保存」。</p>
-          <p class="tip">記得在 OCS 勾選「圖片題優化」，圖片才會以 base64 送出。</p>
+          <h2>開啟圖片題</h2>
+          <p>捲到「圖片題 · 聽力題」，勾選圖片題，OCS 傳來的圖片就會交給視覺模型。</p>
+          <p class="tip">記得同時在 OCS 勾選「圖片題優化」，圖片才會以 base64 送出。</p>
         </article>
 
-        <article class="step" data-panel="4" data-x="86" data-y="23" data-w="10" data-h="5">
+        <article class="step" data-panel="2" data-x="14.3" data-y="85.5" data-w="34" data-h="3.4">
           <span class="num">STEP 04</span>
-          <h2>開啟圖片題／聽力題</h2>
-          <p>在控制台把「圖片題」「聽力題」打開；聽力題需要填 OpenAI 或等 Workers AI 額度。</p>
-          <p class="tip">填空題容易卡在思考過長，建議「填空題專用模型」填 <code>deepseek-v4-pro</code>。</p>
+          <h2>開啟聽力題（可選）</h2>
+          <p>勾選聽力題後，題目裡的音頻網址會被抓取並轉錄，再交給模型作答。</p>
+          <p class="tip">Workers AI 額度用完時，在下方填 OpenAI 的轉錄 Key。</p>
         </article>
       </div>
     </div>
@@ -256,30 +166,25 @@
 <script src="/assets/i18n.js" defer></script>
 <script>
   (function () {
-    const frame = document.getElementById('frame');
     const hl = document.getElementById('hl');
-    const arrow = document.getElementById('arrow');
-    const path = document.getElementById('arrowPath');
-    const head = document.getElementById('arrowHead');
     const ripple = document.getElementById('ripple');
     const tap = document.getElementById('tap');
     const rail = [...document.querySelectorAll('#rail i')];
     const panels = [...document.querySelectorAll('.panel')];
     const steps = [...document.querySelectorAll('.step')];
-
-    let current = 0;
+    let current = -1;
 
     function showStep(i) {
       const el = steps[i];
-      if (!el) return;
+      if (!el || i === current) return;
       current = i;
-      const p = Number(el.dataset.panel);
 
+      const p = Number(el.dataset.panel);
       panels.forEach((panel) => panel.classList.toggle('active', Number(panel.dataset.panel) === p));
       rail.forEach((dot, k) => dot.classList.toggle('on', k === p - 1));
 
       const x = Number(el.dataset.x), y = Number(el.dataset.y);
-      const w = Number(el.dataset.w || 20), h = Number(el.dataset.h || 6);
+      const w = Number(el.dataset.w || 12), h = Number(el.dataset.h || 4);
 
       hl.style.left = x - w / 2 + '%';
       hl.style.top = y - h / 2 + '%';
@@ -287,27 +192,10 @@
       hl.style.height = h + '%';
       hl.classList.add('on');
 
-      // 箭頭：由左下往目標拉一條曲線
-      const sx = 8, sy = 88;
-      const cx = Math.max(6, Math.min(94, x - 24));
-      const cy = Math.min(92, y + 26);
-      path.setAttribute('d', `M ${sx} ${sy} Q ${cx} ${cy} ${x} ${y}`);
-      arrow.classList.add('on');
-
-      // 箭頭三角
-      const ang = Math.atan2(cy - y, cx - x);
-      const s = 3.2;
-      const p1 = [x + Math.cos(ang) * s, y + Math.sin(ang) * s];
-      const p2 = [x + Math.cos(ang + 2.4) * s, y + Math.sin(ang + 2.4) * s];
-      const p3 = [x + Math.cos(ang - 2.4) * s, y + Math.sin(ang - 2.4) * s];
-      head.setAttribute('points', [p1, p2, p3].map((q) => q.map((n) => n.toFixed(2)).join(',')).join(' '));
-
-      // 點擊效果
       ripple.style.left = x + '%';
       ripple.style.top = y + '%';
       tap.style.left = x + '%';
       tap.style.top = y + '%';
-      tap.classList.remove('on');
       ripple.classList.remove('go');
       void ripple.offsetWidth;
       ripple.classList.add('go');
@@ -317,18 +205,13 @@
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const i = steps.indexOf(e.target);
-            if (i !== current) showStep(i);
-          }
+          if (e.isIntersecting) showStep(steps.indexOf(e.target));
         });
       },
       { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     );
     steps.forEach((s) => io.observe(s));
-
     showStep(0);
-
   })();
 </script>
 </body>
