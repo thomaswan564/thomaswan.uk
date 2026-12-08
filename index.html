@@ -16,11 +16,11 @@
   <nav class="nav" aria-label="主選單">
     <a class="brand" href="/"><img src="/favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
     <ul>
-      <li><a href="#about">關於我</a></li>
-      <li><a href="#projects">作品展示</a></li>
-      <li class="hide-sm"><a href="/original">原創項目</a></li>
-      <li class="hide-sm"><a href="/share">轉載項目</a></li>
-      <li><a href="/contact">聯絡方式</a></li>
+      <li><a href="#about" data-i18n="nav.about">關於我</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">作品展示</a></li>
+      <li class="hide-sm"><a href="/original" data-i18n="nav.original">原創項目</a></li>
+      <li class="hide-sm"><a href="/share" data-i18n="nav.share">轉載項目</a></li>
+      <li><a href="/contact" data-i18n="nav.contact">聯絡方式</a></li>
       <li class="hide-sm"><a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" title="網站倉庫">GitHub</a></li>
       <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
     </ul>
@@ -35,22 +35,22 @@
 
 <main id="main">
   <section class="hero">
-    <span class="eyebrow" data-reveal>Maker · Developer</span>
+    <span class="eyebrow" data-reveal data-i18n="home.badge">Maker · Developer</span>
     <h1 data-reveal>Hi，我是 Thomas</h1>
-    <p class="lede" data-reveal>探索創新科技，實現數位未來。專注於電子開發、創客項目與智能系統整合。</p>
+    <p class="lede" data-i18n="home.lede" data-reveal>探索創新科技，實現數位未來。專注於電子開發、創客項目與智能系統整合。</p>
 
     <div class="hero-media" data-reveal>
       <img src="/assets/img/hero.jpg" width="1600" height="582" alt="Minecraft 主視覺橫幅" loading="lazy" />
     </div>
 
     <div class="cta" style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" data-reveal>
-      <a class="btn btn-primary" href="/contact">聯絡我</a>
-      <a class="btn btn-ghost" href="/original">看看作品</a>
+      <a class="btn btn-primary" href="/contact" data-i18n="home.ctaContact">聯絡我</a>
+      <a class="btn btn-ghost" href="/original" data-i18n="home.ctaProjects">看看作品</a>
     </div>
   </section>
 
   <section class="block" id="about">
-    <h2 data-reveal>關於我</h2>
+    <h2 data-reveal data-i18n="home.aboutTitle">關於我</h2>
     <p class="sub" data-reveal>一位對科技充滿熱情的創客，擅長把 ESP32、RFID、NFC、3D 打印與 Web 技術結合，打造軟硬體整合方案。</p>
     <div class="grid grid-3">
       <article class="card" data-reveal>
@@ -79,7 +79,7 @@
   </section>
 
   <section class="block" id="projects">
-    <h2 data-reveal>作品展示</h2>
+    <h2 data-reveal data-i18n="home.projectsTitle">作品展示</h2>
     <p class="sub" data-reveal>由校園場景出發的幾個軟硬整合項目。</p>
     <div class="grid grid-3">
       <a class="card" href="/original/ocs-ai-answerer" data-reveal>
@@ -92,12 +92,12 @@
       </a>
     </div>
     <p style="margin-top:24px" data-reveal>
-      <a href="/original">全部原創項目 →</a> ｜ <a href="/share">轉載項目 →</a>
+      <a href="/original" data-i18n="nav.original">全部原創項目 →</a> ｜ <a href="/share" data-i18n="nav.share">轉載項目 →</a>
     </p>
   </section>
 
   <section class="block">
-    <h2 data-reveal>項目研發進度</h2>
+    <h2 data-reveal data-i18n="home.progressTitle">項目研發進度</h2>
     <p class="sub" data-reveal>滾動到這裡時自動跑一次。</p>
     <div class="skills">
       <div class="skill" data-reveal>
@@ -113,15 +113,16 @@
 </main>
 
 <footer class="site">
-  <p>&copy; <span id="currentYear"></span> Thomas Wan · 保留所有權利</p>
+  <p>&copy; <span id="currentYear"></span> Thomas Wan · <span data-i18n="footer.rights">保留所有權利</span></p>
   <p style="margin-top:8px">
     <a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a>
   </p>
 
-  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/index.html" rel="noopener" data-i18n="footer.pageSource">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" data-i18n="footer.siteRepo">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener" data-i18n="footer.issues">回報問題</a></p>
 </footer>
 
 <button class="back-to-top" aria-label="回到頂端">↑</button>
 <script src="/assets/site.js"></script>
+  <script src="/assets/i18n.js" defer></script>
 </body>
 </html>

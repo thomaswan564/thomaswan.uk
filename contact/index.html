@@ -53,11 +53,11 @@
   <nav class="nav" aria-label="主選單">
     <a class="brand" href="/"><img src="/favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
     <ul>
-      <li class="hide-sm"><a href="/#about">關於我</a></li>
-      <li class="hide-sm"><a href="/#projects">作品展示</a></li>
-      <li class="hide-sm"><a href="/original">原創項目</a></li>
-      <li class="hide-sm"><a href="/share">轉載項目</a></li>
-      <li><a href="/contact" aria-current="page">聯絡方式</a></li>
+      <li class="hide-sm"><a href="/#about" data-i18n="nav.about">關於我</a></li>
+      <li class="hide-sm"><a href="/#projects" data-i18n="nav.projects">作品展示</a></li>
+      <li class="hide-sm"><a href="/original" data-i18n="nav.original">原創項目</a></li>
+      <li class="hide-sm"><a href="/share" data-i18n="nav.share">轉載項目</a></li>
+      <li><a href="/contact" aria-current="page" data-i18n="nav.contact">聯絡方式</a></li>
       <li><a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" title="網站倉庫">GitHub</a></li>
       <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
     </ul>
@@ -149,9 +149,9 @@
 </main>
 
 <footer class="site">
-  <p>&copy; <span id="currentYear"></span> Thomas Wan · 保留所有權利</p>
+  <p>&copy; <span id="currentYear"></span> Thomas Wan · <span data-i18n="footer.rights">保留所有權利</span></p>
   <p style="margin-top:8px"><a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a></p>
-  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/contact/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/contact/index.html" rel="noopener" data-i18n="footer.pageSource">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" data-i18n="footer.siteRepo">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener" data-i18n="footer.issues">回報問題</a></p>
 </footer>
 
 <button class="back-to-top" aria-label="回到頂端">↑</button>
@@ -340,5 +340,6 @@
   });
 })();
 </script>
+  <script src="/assets/i18n.js" defer></script>
 </body>
 </html>

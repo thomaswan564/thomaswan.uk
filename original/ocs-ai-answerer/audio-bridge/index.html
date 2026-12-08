@@ -34,11 +34,11 @@
   <nav class="nav" aria-label="主選單">
     <a class="brand" href="/"><img src="/favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
     <ul>
-      <li class="hide-sm"><a href="/#about">關於我</a></li>
-      <li class="hide-sm"><a href="/#projects">作品展示</a></li>
-      <li><a href="/original">原創項目</a></li>
-      <li class="hide-sm"><a href="/share">轉載項目</a></li>
-      <li><a href="/contact">聯絡方式</a></li>
+      <li class="hide-sm"><a href="/#about" data-i18n="nav.about">關於我</a></li>
+      <li class="hide-sm"><a href="/#projects" data-i18n="nav.projects">作品展示</a></li>
+      <li><a href="/original" data-i18n="nav.original">原創項目</a></li>
+      <li class="hide-sm"><a href="/share" data-i18n="nav.share">轉載項目</a></li>
+      <li><a href="/contact" data-i18n="nav.contact">聯絡方式</a></li>
       <li><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener" title="專案倉庫">GitHub</a></li>
       <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
     </ul>
@@ -48,7 +48,7 @@
 <nav class="crumbs" aria-label="路徑">
   <ol>
     <li><a href="/">首頁</a></li>
-    <li><a href="/original">原創項目</a></li>
+    <li><a href="/original" data-i18n="nav.original">原創項目</a></li>
     <li><a href="/original/ocs-ai-answerer">OCS AI 題庫</a></li>
     <li><span aria-current="page">音頻橋接</span></li>
   </ol>
@@ -56,21 +56,21 @@
 
 <main id="main">
   <section class="hero" style="padding-bottom:20px">
-    <span class="eyebrow" data-reveal>子項目 · Userscript</span>
-    <h1 data-reveal>音頻橋接</h1>
-    <p class="lede" data-reveal>
+    <span class="eyebrow" data-reveal data-i18n="bridge.eyebrow">子項目 · Userscript</span>
+    <h1 data-reveal data-i18n="bridge.title">音頻橋接</h1>
+    <p class="lede" data-reveal data-i18n="bridge.lede">
       OCS 的題庫接口只傳題目、選項、圖片，<strong>不會傳音頻</strong>。
       這支 userscript 把聽力題的音頻網址補進題目文字，讓 AI 題庫可以抓取、轉錄、再作答。
     </p>
     <div class="cta" data-reveal>
-      <a class="btn btn-primary" href="https://raw.githubusercontent.com/thomaswan564/ocs-ai-answerer/main/userscripts/ocs-audio-bridge.user.js">安裝腳本</a>
-      <a class="btn btn-ghost" href="/original/ocs-ai-answerer">← 回題庫項目</a>
+      <a class="btn btn-primary" href="https://raw.githubusercontent.com/thomaswan564/ocs-ai-answerer/main/userscripts/ocs-audio-bridge.user.js" data-i18n="bridge.install">安裝腳本</a>
+      <a class="btn btn-ghost" href="/original/ocs-ai-answerer" data-i18n="bridge.back">← 回題庫項目</a>
       <a class="btn btn-ghost" href="https://github.com/thomaswan564/ocs-ai-answerer/blob/main/userscripts/">原始碼</a>
     </div>
   </section>
 
   <section class="block">
-    <h2 data-reveal>為什麼需要它</h2>
+    <h2 data-reveal data-i18n="bridge.why">為什麼需要它</h2>
     <p class="sub" data-reveal>OCS 5.0 傳給題庫的欄位只有這些（見 <code class="inline">answer.wrapper.handler.ts</code>）：</p>
     <div class="card" data-reveal>
       <pre style="margin:0;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:16px;overflow:auto;font-size:13px">env: {
@@ -88,7 +88,7 @@
   </section>
 
   <section class="block">
-    <h2 data-reveal>安裝</h2>
+    <h2 data-reveal data-i18n="bridge.installTitle">安裝</h2>
     <p class="sub" data-reveal>兩種方式，任選一種。</p>
     <div class="grid grid-2">
       <article class="card" data-reveal>
@@ -108,7 +108,7 @@
   </section>
 
   <section class="block">
-    <h2 data-reveal>支援平台</h2>
+    <h2 data-reveal data-i18n="bridge.platforms">支援平台</h2>
     <p class="sub" data-reveal>腳本會先認平台，用對應的題目容器選擇器；認不出就用通用規則。</p>
     <div class="table-wrap" data-reveal>
       <table>
@@ -130,7 +130,7 @@
   </section>
 
   <section class="block">
-    <h2 data-reveal>運作方式</h2>
+    <h2 data-reveal data-i18n="bridge.how">運作方式</h2>
     <p class="sub" data-reveal>三個步驟，全自動。</p>
     <div class="card" data-reveal>
       <ol class="steps-mini" style="margin:0;padding:0">
@@ -147,7 +147,7 @@
   </section>
 
   <section class="block">
-    <h2 data-reveal>限制</h2>
+    <h2 data-reveal data-i18n="bridge.limits">限制</h2>
     <div class="grid grid-2">
       <article class="card" data-reveal>
         <h3>❌ 音頻在跨域 iframe</h3>
@@ -169,7 +169,7 @@
   </section>
 
   <section class="block">
-    <h2 data-reveal>驗證是否成功</h2>
+    <h2 data-reveal data-i18n="bridge.verify">驗證是否成功</h2>
     <p class="sub" data-reveal>答題後打開題庫的 <code class="inline">/last</code>，看 <code class="inline">title</code>：</p>
     <div class="card" data-reveal>
       <pre style="margin:0;background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:16px;overflow:auto;font-size:13px">"title": "Sally: Hi, Leo … (1) ______.  音頻 https://xxx.mp3"</pre>
@@ -179,12 +179,13 @@
 </main>
 
 <footer class="site">
-  <p>&copy; <span id="currentYear"></span> Thomas Wan · 保留所有權利</p>
+  <p>&copy; <span id="currentYear"></span> Thomas Wan · <span data-i18n="footer.rights">保留所有權利</span></p>
   <p style="margin-top:8px"><a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a></p>
-  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/ocs-ai-answerer/audio-bridge/index.html" rel="noopener">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener">回報問題</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/ocs-ai-answerer/audio-bridge/index.html" rel="noopener" data-i18n="footer.pageSource">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" data-i18n="footer.siteRepo">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener" data-i18n="footer.issues">回報問題</a></p>
 </footer>
 
 <button class="back-to-top" aria-label="回到頂端">↑</button>
 <script src="/assets/site.js"></script>
+  <script src="/assets/i18n.js" defer></script>
 </body>
 </html>
