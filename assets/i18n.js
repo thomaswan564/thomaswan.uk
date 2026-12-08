@@ -12,6 +12,7 @@
 
   const DICT = {
     'zh-HK': {
+      'home.progressSub': '按完成度排序，持續更新。',
       'home.heroTitle': 'Hi，我是 Thomas',
       'crumbs.home': '首頁',
       'nav.about': '關於我',
@@ -53,6 +54,7 @@
     },
 
     'zh-CN': {
+      'home.progressSub': '按完成度排序，持续更新。',
       'home.heroTitle': 'Hi，我是 Thomas',
       'crumbs.home': '首页',
       'nav.about': '关于我',
@@ -94,6 +96,7 @@
     },
 
     en: {
+      'home.progressSub': 'Ordered by completion — updated as I go.',
       'home.heroTitle': "Hi, I'm Thomas",
       'crumbs.home': 'Home',
       'nav.about': 'About',
@@ -135,6 +138,7 @@
     },
 
     ja: {
+      'home.progressSub': '完成度順に並べています。随時更新。',
       'home.heroTitle': 'こんにちは、Thomas です',
       'crumbs.home': 'ホーム',
       'nav.about': '私について',
