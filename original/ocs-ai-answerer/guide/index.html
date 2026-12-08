@@ -109,9 +109,6 @@
       <div class="stage">
         <div class="frame" id="frame">
           <div class="panel active" data-panel="1">
-            <img src="/original/ocs-ai-answerer/img/guide-login.png" alt="控制台登入畫面" width="1440" height="1100" />
-          </div>
-          <div class="panel" data-panel="2">
             <img src="/original/ocs-ai-answerer/img/guide-console.png" alt="控制台主畫面" width="1440" height="1100" />
           </div>
 
@@ -123,32 +120,32 @@
       </div>
 
       <div class="steps" id="steps">
-        <article class="step" data-panel="1" data-x="62" data-y="28.4" data-w="9" data-h="5">
+        <article class="step" data-panel="1" data-x="30.5" data-y="21" data-w="33" data-h="4.5">
           <span class="num">STEP 01</span>
-          <h2>連接控制台</h2>
-          <p>打開題庫網址，貼上你的 <code>ACCESS_TOKEN</code>，按「連接」。</p>
-          <p class="tip">Token 是題庫網址 <code>/api/</code> 後面那串，只存在你本機的 localStorage。</p>
+          <h2>填 API 地址與模型</h2>
+          <p>「模型來源」選「自己的 API」，填地址與模型名。</p>
+          <p class="tip">Key 只存在 Cloudflare KV，頁面只會顯示「已保存」。</p>
         </article>
 
-        <article class="step" data-panel="2" data-x="14.5" data-y="27.5" data-w="24" data-h="22">
+        <article class="step" data-panel="1" data-x="30.5" data-y="33.5" data-w="33" data-h="4.5">
           <span class="num">STEP 02</span>
-          <h2>選模型來源</h2>
-          <p>左邊「模型來源」選 Cloudflare 免費或填自己的 API（地址、模型名、Key）。</p>
-          <p class="tip">用 DeepSeek 就填 <code>https://api.deepseek.com/</code> 與 <code>deepseek-flash</code>。</p>
+          <h2>填入 API Key</h2>
+          <p>在 API Key 欄貼上你的 Key，保存後即生效。</p>
+          <p class="tip">Key 只存在 Cloudflare KV，頁面只會顯示「已保存」。</p>
         </article>
 
-        <article class="step" data-panel="2" data-x="14.3" data-y="66.7" data-w="12" data-h="3.4">
+        <article class="step" data-panel="1" data-x="14.3" data-y="66.7" data-w="12" data-h="3.4">
           <span class="num">STEP 03</span>
           <h2>開啟圖片題</h2>
           <p>捲到「圖片題 · 聽力題」，勾選圖片題，OCS 傳來的圖片就會交給視覺模型。</p>
           <p class="tip">記得同時在 OCS 勾選「圖片題優化」，圖片才會以 base64 送出。</p>
         </article>
 
-        <article class="step" data-panel="2" data-x="14.3" data-y="85.5" data-w="34" data-h="3.4">
+        <article class="step" data-panel="1" data-x="69" data-y="51.5" data-w="34" data-h="4.5">
           <span class="num">STEP 04</span>
-          <h2>開啟聽力題（可選）</h2>
-          <p>勾選聽力題後，題目裡的音頻網址會被抓取並轉錄，再交給模型作答。</p>
-          <p class="tip">Workers AI 額度用完時，在下方填 OpenAI 的轉錄 Key。</p>
+          <h2>設定填空題模型</h2>
+          <p>「填空題專用模型」建議填非思考模型，避免思考過長被截斷。</p>
+          <p class="tip">例如 <code>deepseek-v4-pro</code>；聽力題與圖片題開關在下方同一張卡。</p>
         </article>
       </div>
     </div>
