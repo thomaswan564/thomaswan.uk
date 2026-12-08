@@ -12,6 +12,8 @@
 
   const DICT = {
     'zh-HK': {
+      'home.heroTitle': 'Hi，我是 Thomas',
+      'crumbs.home': '首頁',
       'nav.about': '關於我',
       'nav.projects': '作品展示',
       'nav.original': '原創項目',
@@ -51,6 +53,8 @@
     },
 
     'zh-CN': {
+      'home.heroTitle': 'Hi，我是 Thomas',
+      'crumbs.home': '首页',
       'nav.about': '关于我',
       'nav.projects': '作品展示',
       'nav.original': '原创项目',
@@ -90,6 +94,8 @@
     },
 
     en: {
+      'home.heroTitle': "Hi, I'm Thomas",
+      'crumbs.home': 'Home',
       'nav.about': 'About',
       'nav.projects': 'Work',
       'nav.original': 'Projects',
@@ -129,6 +135,8 @@
     },
 
     ja: {
+      'home.heroTitle': 'こんにちは、Thomas です',
+      'crumbs.home': 'ホーム',
       'nav.about': '私について',
       'nav.projects': '作品',
       'nav.original': 'オリジナル',
@@ -189,6 +197,10 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const v = dict[el.getAttribute('data-i18n')];
       if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const v = dict[el.getAttribute('data-i18n-html')];
+      if (v) el.innerHTML = v;
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
       const v = dict[el.getAttribute('data-i18n-placeholder')];
