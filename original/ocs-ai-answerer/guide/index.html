@@ -328,6 +328,12 @@
     steps.forEach((s) => io.observe(s));
 
     showStep(0);
+
+    // 深連結：?step=3 直接跳到該步
+    const want = Number(new URLSearchParams(location.search).get('step'));
+    if (want >= 1 && want <= steps.length) {
+      setTimeout(() => steps[want - 1].scrollIntoView({ block: 'center', behavior: 'instant' }), 120);
+    }
   })();
 </script>
 </body>
