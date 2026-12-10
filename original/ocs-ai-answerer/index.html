@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OCS AI 題庫 — 原創項目 · Thomas Wan</title>
-  <meta name="description" content="為 OCS 網課助手而開發的第三方 AI 題庫：Cloudflare Worker 與本機 Node.js 雙版本，附網頁控制台、多模型投票、語意快取與錯題簿。" />
+  <title>OCS AI 题库 — 原创项目 · Thomas Wan</title>
+  <meta name="description" content="为 OCS 网课助手而开发的第三方 AI 题库：Cloudflare Worker 与本机 Node.js 双版本，附网页控制台、多模型投票、语意快取与错题簿。" />
   <link rel="icon" href="../../favicon.ico" />
   <link rel="canonical" href="https://thomaswan.uk/original/ocs-ai-answerer" />
-  <meta property="og:title" content="OCS AI 題庫 — 原創項目" />
-  <meta property="og:description" content="為 OCS 網課助手而開發的 AI 答題後端：Worker／本機雙版本，附部署教學。" />
+  <meta property="og:title" content="OCS AI 题库 — 原创项目" />
+  <meta property="og:description" content="为 OCS 网课助手而开发的 AI 答题后端：Worker／本机双版本，附部署教学。" />
   <meta property="og:image" content="https://thomaswan.uk/original/img/ocs-ai-answerer.svg" />
   <link rel="stylesheet" href="/assets/site.css" />
   <style>
@@ -225,26 +225,26 @@
   </style>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要內容</a>
+<a class="skip" href="#main">跳到主要内容</a>
 
 <header>
-  <nav class="nav" aria-label="主選單">
+  <nav class="nav" aria-label="主选单">
     <a class="brand" href="../../"><img src="../../favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
     <ul>
-      <li><a href="../../#about">關於我</a></li>
-      <li><a href="../">原創項目</a></li>
-      <li><a href="../../share">轉載項目</a></li>
-      <li><a href="../../contact">聯絡方式</a></li>
+      <li><a href="../../#about">关于我</a></li>
+      <li><a href="../">原创项目</a></li>
+      <li><a href="../../share">转载项目</a></li>
+      <li><a href="../../contact">联络方式</a></li>
       <li><a href="https://github.com/thomaswan564/" rel="noopener" title="GitHub">GitHub</a></li>
-      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
+      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切换深色模式">🌓</button></li>
     </ul>
   </nav>
 </header>
-<nav class="crumbs" aria-label="路徑">
+<nav class="crumbs" aria-label="路径">
   <ol>
-    <li><a href="/">首頁</a></li>
-    <li><a href="/original" data-i18n="nav.original">原創項目</a></li>
-    <li><span aria-current="page">OCS AI 題庫</span></li>
+    <li><a href="/">首页</a></li>
+    <li><a href="/original" data-i18n="nav.original">原创项目</a></li>
+    <li><span aria-current="page">OCS AI 题库</span></li>
   </ol>
 </nav>
 
@@ -252,101 +252,101 @@
 <main id="main">
   <!-- Hero -->
   <section class="hero" style="border-top:0">
-    <span class="eyebrow">原創項目 · OCS 擴充</span>
-    <h1>OCS AI 題庫</h1>
+    <span class="eyebrow">原创项目 · OCS 扩充</span>
+    <h1>OCS AI 题库</h1>
     <p class="lede">
-      為 <strong>OCS 網課助手</strong> 而開發的第三方 AI 題庫。把「每一題都問 AI」變成一個可自行架設的服務，
-      依循官方 <code class="inline">AnswererWrapper</code> 規格，一行設定即可接入。
+      为 <strong>OCS 网课助手</strong> 而开发的第三方 AI 题库。把「每一题都问 AI」变成一个可自行架设的服务，
+      依循官方 <code class="inline">AnswererWrapper</code> 规格，一行设定即可接入。
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">下載最新版本</a>
-      <a class="btn btn-ghost" href="/original/ocs-ai-answerer/guide/">使用指導</a>
-      <a class="btn btn-ghost" href="#deploy">部署教學</a>
-      <a class="btn btn-ghost" href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">查看原始碼</a>
+      <a class="btn btn-primary" href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">下载最新版本</a>
+      <a class="btn btn-ghost" href="/original/ocs-ai-answerer/guide/">使用指导</a>
+      <a class="btn btn-ghost" href="#deploy">部署教学</a>
+      <a class="btn btn-ghost" href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">查看原始码</a>
     </div>
     <div class="hero-meta">
-      <span>MIT 授權</span>
+      <span>MIT 授权</span>
       <span>v1.0.6</span>
-      <span>Cloudflare Worker · 本機 Node.js</span>
-      <span>繁體中文 · English</span>
+      <span>Cloudflare Worker · 本机 Node.js</span>
+      <span>繁体中文 · English</span>
     </div>
   </section>
 
   <!-- Highlights -->
   <section>
-    <h2>重點功能</h2>
-    <p class="section-lede">不是包一層 API 而已：答案格式、選項亂序、額度控制與錯題分析都有處理。</p>
+    <h2>重点功能</h2>
+    <p class="section-lede">不是包一层 API 而已：答案格式、选项乱序、额度控制与错题分析都有处理。</p>
     <div class="grid grid-3">
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 18H7a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.6 4.2 4.2 0 0 1 17.5 18Z"/><path d="M12 12v5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>
         </div>
-        <h3>兩種部署</h3>
-        <p>Cloudflare Worker 免開機、24 小時運作；或本機 Node.js 零依賴，雙擊即跑。</p>
+        <h3>两种部署</h3>
+        <p>Cloudflare Worker 免开机、24 小时运作；或本机 Node.js 零依赖，双击即跑。</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/></svg>
         </div>
-        <h3>雙模型通道</h3>
-        <p>預設用 Workers AI 免費模型，毋須 API Key；亦可填自家的 DeepSeek／OpenAI 相容介面。</p>
+        <h3>双模型通道</h3>
+        <p>预设用 Workers AI 免费模型，毋须 API Key；亦可填自家的 DeepSeek／OpenAI 相容介面。</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M7 8h5"/></svg>
         </div>
-        <h3>網頁控制台</h3>
-        <p>選模型、改提示詞、試答、一鍵複製題庫設定，全部在瀏覽器完成。</p>
+        <h3>网页控制台</h3>
+        <p>选模型、改提示词、试答、一键复制题库设定，全部在浏览器完成。</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 7l3-3M4 7l3 3"/><path d="M20 17H9M20 17l-3-3M20 17l-3 3"/></svg>
         </div>
-        <h3>選項亂序也對得上</h3>
-        <p>快取按「答案文字」儲存，選項換位、措辭微調（氧氣 → 氧氣（O2））都能正確對應。</p>
+        <h3>选项乱序也对得上</h3>
+        <p>快取按「答案文字」储存，选项换位、措辞微调（氧气 → 氧气（O2））都能正确对应。</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.5-3.6"/></svg>
         </div>
-        <h3>絕不交白卷</h3>
-        <p>模型答不出時強制重問，仍然失敗才給後備答案，並在紀錄中標註讓你知道。</p>
+        <h3>绝不交白卷</h3>
+        <p>模型答不出时强制重问，仍然失败才给后备答案，并在纪录中标注让你知道。</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
         </div>
-        <h3>額度與錯題</h3>
-        <p>顯示 KV 用量、Workers AI 剩餘 Neurons；錯題簿可按學科／題型統計錯誤率。</p>
+        <h3>额度与错题</h3>
+        <p>显示 KV 用量、Workers AI 剩余 Neurons；错题簿可按学科／题型统计错误率。</p>
       </article>
     </div>
   </section>
 
-  <!-- 子項目：音頻橋接 -->
+  <!-- 子项目：音频桥接 -->
   <section class="block">
-    <h2 data-reveal>子項目：音頻橋接</h2>
-    <p class="sub" data-reveal>OCS 的題庫接口只傳題目、選項、圖片，<strong>不會傳音頻</strong>。這支多平台 userscript 把聽力題的音頻網址補進題目，讓題庫可以抓取、轉錄、再作答。</p>
+    <h2 data-reveal>子项目：音频桥接</h2>
+    <p class="sub" data-reveal>OCS 的题库接口只传题目、选项、图片，<strong>不会传音频</strong>。这支多平台 userscript 把听力题的音频网址补进题目，让题库可以抓取、转录、再作答。</p>
     <a class="card" href="/original/ocs-ai-answerer/audio-bridge/" data-reveal>
-      <h3>音頻橋接（Userscript）</h3>
-      <p style="margin-top:6px">支援超星／學習通、智慧職教、智慧樹、中國大學 MOOC、學堂在線、雨課堂等平台；自動抓 &lt;audio&gt;、攔 XHR／fetch、掃同源 iframe，右下角有狀態徽章。</p>
-      <p style="margin-top:10px;color:var(--accent);font-weight:600">查看安裝與用法 →</p>
+      <h3>音频桥接（Userscript）</h3>
+      <p style="margin-top:6px">支援超星／学习通、智慧职教、智慧树、中国大学 MOOC、学堂在线、雨课堂等平台；自动抓 &lt;audio&gt;、拦 XHR／fetch、扫同源 iframe，右下角有状态徽章。</p>
+      <p style="margin-top:10px;color:var(--accent);font-weight:600">查看安装与用法 →</p>
     </a>
   </section>
   <!-- Compare -->
   <section>
-    <h2>選哪一個版本？</h2>
-    <p class="section-lede">功能完全一樣，差別在「要不要開電腦」與「有沒有限額」。</p>
+    <h2>选哪一个版本？</h2>
+    <p class="section-lede">功能完全一样，差别在「要不要开电脑」与「有没有限额」。</p>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th scope="col"></th><th scope="col">本機版（Windows）</th><th scope="col">Worker 版（Cloudflare）</th></tr>
+          <tr><th scope="col"></th><th scope="col">本机版（Windows）</th><th scope="col">Worker 版（Cloudflare）</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>啟動方式</strong></td><td>雙擊 <code class="inline">OCS-AI-Answerer.exe</code></td><td>部署一次，之後毋須理會</td></tr>
-          <tr><td><strong>電腦要開著？</strong></td><td>要，關掉視窗即停</td><td>不用，24 小時運作</td></tr>
-          <tr><td><strong>需要安裝</strong></td><td>不用（已內附 Node）</td><td>需要 Cloudflare 帳號（免費）</td></tr>
-          <tr><td><strong>費用</strong></td><td>只算你 API 的錢</td><td>免費額度：10,000 Neurons／日</td></tr>
-          <tr><td><strong>適合</strong></td><td>偶爾用、想用自己模型</td><td>長期用、多部裝置</td></tr>
+          <tr><td><strong>启动方式</strong></td><td>双击 <code class="inline">OCS-AI-Answerer.exe</code></td><td>部署一次，之后毋须理会</td></tr>
+          <tr><td><strong>电脑要开着？</strong></td><td>要，关掉视窗即停</td><td>不用，24 小时运作</td></tr>
+          <tr><td><strong>需要安装</strong></td><td>不用（已内附 Node）</td><td>需要 Cloudflare 帐号（免费）</td></tr>
+          <tr><td><strong>费用</strong></td><td>只算你 API 的钱</td><td>免费额度：10,000 Neurons／日</td></tr>
+          <tr><td><strong>适合</strong></td><td>偶尔用、想用自己模型</td><td>长期用、多部装置</td></tr>
         </tbody>
       </table>
     </div>
@@ -354,23 +354,23 @@
 
   <!-- Deploy -->
   <section id="deploy">
-    <h2>部署教學</h2>
-    <p class="section-lede">以下每一步都是實際操作過的，截圖取自真實執行畫面。</p>
+    <h2>部署教学</h2>
+    <p class="section-lede">以下每一步都是实际操作过的，截图取自真实执行画面。</p>
 
     <div class="tabs" role="tablist" aria-label="部署方式">
       <span class="tab-pill" aria-hidden="true"></span>
-      <button class="tab" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="true">本機版（Windows）</button>
+      <button class="tab" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="true">本机版（Windows）</button>
       <button class="tab" role="tab" id="tab-worker" aria-controls="panel-worker" aria-selected="false" tabindex="-1">Worker 版（Cloudflare）</button>
     </div>
 
-    <!-- 本機版 -->
+    <!-- 本机版 -->
     <div class="panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
       <div class="steps">
         <div class="step">
           <div class="num">1</div>
           <div>
-            <h3>下載壓縮檔</h3>
-            <p>到 Releases 下載 <code class="inline">ocs-ai-answerer-local-v1.0.6-win-x64.zip</code>（約 33 MB，已內附 Node 執行環境）。</p>
+            <h3>下载压缩档</h3>
+            <p>到 Releases 下载 <code class="inline">ocs-ai-answerer-local-v1.0.6-win-x64.zip</code>（约 33 MB，已内附 Node 执行环境）。</p>
             <p><a href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">前往 Releases →</a></p>
           </div>
         </div>
@@ -378,11 +378,11 @@
         <div class="step">
           <div class="num">2</div>
           <div>
-            <h3>解壓並啟動</h3>
-            <p>解壓到任何資料夾（例如 <code class="inline">C:\ocs-ai</code>），雙擊 <code class="inline">OCS-AI-Answerer.exe</code>。</p>
-            <p>會彈出一個命令提示字元視窗，那正是服務本體；<strong>關掉它即停止服務</strong>。</p>
-            <img class="shot" src="./img/terminal-local.png" alt="命令提示字元顯示 OCS AI 題庫本地版已啟動，控制台網址為 127.0.0.1:8787" width="1400" height="380" loading="lazy" />
-            <p class="cap">實際執行畫面：服務啟動後會顯示控制台網址。</p>
+            <h3>解压并启动</h3>
+            <p>解压到任何资料夹（例如 <code class="inline">C:\ocs-ai</code>），双击 <code class="inline">OCS-AI-Answerer.exe</code>。</p>
+            <p>会弹出一个命令提示字元视窗，那正是服务本体；<strong>关掉它即停止服务</strong>。</p>
+            <img class="shot" src="./img/terminal-local.png" alt="命令提示字元显示 OCS AI 题库本地版已启动，控制台网址为 127.0.0.1:8787" width="1400" height="380" loading="lazy" />
+            <p class="cap">实际执行画面：服务启动后会显示控制台网址。</p>
           </div>
         </div>
 
@@ -390,11 +390,11 @@
           <div class="num">3</div>
           <div>
             <h3>在控制台填 API Key</h3>
-            <p>瀏覽器會自動開啟 <code class="inline">http://127.0.0.1:8787/</code>。填入接口地址、模型名與 API Key，然後按「儲存配置」。</p>
-            <img class="shot" src="./img/console-local.png" alt="本地版控制台：模型來源、生成參數、提示詞、試答與題庫配置卡片" width="1440" height="1700" loading="lazy" />
+            <p>浏览器会自动开启 <code class="inline">http://127.0.0.1:8787/</code>。填入接口地址、模型名与 API Key，然后按「储存配置」。</p>
+            <img class="shot" src="./img/console-local.png" alt="本地版控制台：模型来源、生成参数、提示词、试答与题库配置卡片" width="1440" height="1700" loading="lazy" />
             <p class="cap">本地版控制台（深色模式）。</p>
             <div class="note">
-              想先驗證鏈路、不想花錢？勾選「模擬模式（不調用模型）」，答案會用假資料，用來確認 OCS 能否接通。
+              想先验证链路、不想花钱？勾选「模拟模式（不调用模型）」，答案会用假资料，用来确认 OCS 能否接通。
             </div>
           </div>
         </div>
@@ -402,20 +402,20 @@
         <div class="step">
           <div class="num">4</div>
           <div>
-            <h3>先試答一題</h3>
-            <p>在「試答」卡片輸入一道題，按「開始試答」。看到答案與耗時就代表模型通道正常。</p>
+            <h3>先试答一题</h3>
+            <p>在「试答」卡片输入一道题，按「开始试答」。看到答案与耗时就代表模型通道正常。</p>
           </div>
         </div>
 
         <div class="step">
           <div class="num">5</div>
           <div>
-            <h3>複製題庫設定並貼進 OCS</h3>
-            <p>在「題庫配置（複製到 OCS）」卡片選擇 <code class="inline">GM_xmlhttpRequest</code>，按「複製配置」。</p>
-            <p>然後到 OCS：<strong>用戶腳本 → OCS 腳本 → 設定 → 答題 → 題庫配置</strong>，貼上並儲存。</p>
+            <h3>复制题库设定并贴进 OCS</h3>
+            <p>在「题库配置（复制到 OCS）」卡片选择 <code class="inline">GM_xmlhttpRequest</code>，按「复制配置」。</p>
+            <p>然后到 OCS：<strong>用户脚本 → OCS 脚本 → 设定 → 答题 → 题库配置</strong>，贴上并储存。</p>
             <pre>[
   {
-    "name": "AI 題庫（本地）",
+    "name": "AI 题库（本地）",
     "url": "http://127.0.0.1:8787/search",
     "method": "post",
     "contentType": "json",
@@ -423,15 +423,15 @@
     "data": { "title": "${title}", "type": "${type}", "options": "${options}" }
   }
 ]</pre>
-            <div class="note">首次請求若彈出「是否允許跨域」，請勾選「總是允許」。</div>
+            <div class="note">首次请求若弹出「是否允许跨域」，请勾选「总是允许」。</div>
           </div>
         </div>
 
         <div class="step">
           <div class="num">6</div>
           <div>
-            <h3>重新啟動 OCS 的瀏覽器</h3>
-            <p>題庫設定要重開該瀏覽器才生效。之後開始自動答題即可。</p>
+            <h3>重新启动 OCS 的浏览器</h3>
+            <p>题库设定要重开该浏览器才生效。之后开始自动答题即可。</p>
           </div>
         </div>
       </div>
@@ -443,9 +443,9 @@
         <div class="step">
           <div class="num">1</div>
           <div>
-            <h3>最簡單：網頁上傳單一檔案</h3>
-            <p>下載 <code class="inline">ocs-ai-answerer-worker-v1.0.6.zip</code>，裡面只有一個 <code class="inline">ocs-ai-answerer.worker.js</code>。</p>
-            <p>到 <a href="https://dash.cloudflare.com" rel="noopener">Cloudflare Dashboard</a> → Workers &amp; Pages → Create → Worker → Deploy，然後 Edit code，把整份內容貼上再 Deploy。</p>
+            <h3>最简单：网页上传单一档案</h3>
+            <p>下载 <code class="inline">ocs-ai-answerer-worker-v1.0.6.zip</code>，里面只有一个 <code class="inline">ocs-ai-answerer.worker.js</code>。</p>
+            <p>到 <a href="https://dash.cloudflare.com" rel="noopener">Cloudflare Dashboard</a> → Workers &amp; Pages → Create → Worker → Deploy，然后 Edit code，把整份内容贴上再 Deploy。</p>
           </div>
         </div>
 
@@ -458,40 +458,40 @@ npm install -g wrangler
 wrangler login
 
 wrangler kv namespace create OCS_SETTINGS
-# 將輸出的 id 填入 wrangler.toml 的 kv_namespaces.id
+# 将输出的 id 填入 wrangler.toml 的 kv_namespaces.id
 
 wrangler secret put ACCESS_TOKEN
 wrangler deploy</pre>
-            <img class="shot" src="./img/terminal-worker.png" alt="wrangler deploy 輸出：Uploaded、Deployed、schedule 與 Current Version ID" width="1400" height="460" loading="lazy" />
-            <p class="cap">實際部署輸出：完成後會顯示排程與版本 ID。</p>
+            <img class="shot" src="./img/terminal-worker.png" alt="wrangler deploy 输出：Uploaded、Deployed、schedule 与 Current Version ID" width="1400" height="460" loading="lazy" />
+            <p class="cap">实际部署输出：完成后会显示排程与版本 ID。</p>
           </div>
         </div>
 
         <div class="step">
           <div class="num">3</div>
           <div>
-            <h3>設定存取密碼</h3>
-            <p><code class="inline">ACCESS_TOKEN</code> 一定要設，否則任何人都能用你的額度。可用 <code class="inline">wrangler secret put ACCESS_TOKEN</code>，或在 Dashboard 的 Settings → Variables and Secrets 新增 Secret。</p>
+            <h3>设定存取密码</h3>
+            <p><code class="inline">ACCESS_TOKEN</code> 一定要设，否则任何人都能用你的额度。可用 <code class="inline">wrangler secret put ACCESS_TOKEN</code>，或在 Dashboard 的 Settings → Variables and Secrets 新增 Secret。</p>
           </div>
         </div>
 
         <div class="step">
           <div class="num">4</div>
           <div>
-            <h3>開啟控制台並登入</h3>
-            <p>打開 <code class="inline">https://&lt;你的網域&gt;/</code>，貼上剛才設定的 <code class="inline">ACCESS_TOKEN</code> 即可登入。</p>
-            <img class="shot" src="./img/console-worker.png" alt="Worker 版控制台登入畫面：輸入 ACCESS_TOKEN 後連接" width="1440" height="1100" loading="lazy" />
-            <p class="cap">Worker 版控制台：先貼上 ACCESS_TOKEN。</p>
+            <h3>开启控制台并登入</h3>
+            <p>打开 <code class="inline">https://&lt;你的网域&gt;/</code>，贴上刚才设定的 <code class="inline">ACCESS_TOKEN</code> 即可登入。</p>
+            <img class="shot" src="./img/console-worker.png" alt="Worker 版控制台登入画面：输入 ACCESS_TOKEN 后连接" width="1440" height="1100" loading="lazy" />
+            <p class="cap">Worker 版控制台：先贴上 ACCESS_TOKEN。</p>
           </div>
         </div>
 
         <div class="step">
           <div class="num">5</div>
           <div>
-            <h3>複製題庫設定，貼進 OCS</h3>
-            <p>控制台的「題庫配置」卡片會按你的網域與 token 自動產生設定，選 <code class="inline">GM_xmlhttpRequest</code> → 複製 → 貼到 OCS 題庫配置 → 重開瀏覽器。</p>
+            <h3>复制题库设定，贴进 OCS</h3>
+            <p>控制台的「题库配置」卡片会按你的网域与 token 自动产生设定，选 <code class="inline">GM_xmlhttpRequest</code> → 复制 → 贴到 OCS 题库配置 → 重开浏览器。</p>
             <div class="note">
-              建議同時在 Dashboard 綁定 KV（變數名 <code class="inline">OCS_SETTINGS</code>），否則設定的保存時間較短。
+              建议同时在 Dashboard 绑定 KV（变数名 <code class="inline">OCS_SETTINGS</code>），否则设定的保存时间较短。
             </div>
           </div>
         </div>
@@ -501,69 +501,69 @@ wrangler deploy</pre>
 
   <!-- OCS integration -->
   <section>
-    <h2>接入 OCS 的關鍵</h2>
-    <p class="section-lede">九成問題都出在這一步：務必用 <code class="inline">GM_xmlhttpRequest</code>，不要用 <code class="inline">fetch</code>。</p>
+    <h2>接入 OCS 的关键</h2>
+    <p class="section-lede">九成问题都出在这一步：务必用 <code class="inline">GM_xmlhttpRequest</code>，不要用 <code class="inline">fetch</code>。</p>
     <div class="grid grid-2">
       <article class="card">
-        <h3>為什麼不用 fetch</h3>
-        <p>頁面的 CORS 與 CSP（connect-src）會攔截請求，症狀是 <code class="inline">TypeError: Failed to fetch</code>，而且請求根本沒有送出。改用 <code class="inline">GM_xmlhttpRequest</code> 由腳本管理器代發，可繞開限制。</p>
+        <h3>为什么不用 fetch</h3>
+        <p>页面的 CORS 与 CSP（connect-src）会拦截请求，症状是 <code class="inline">TypeError: Failed to fetch</code>，而且请求根本没有送出。改用 <code class="inline">GM_xmlhttpRequest</code> 由脚本管理器代发，可绕开限制。</p>
       </article>
       <article class="card">
-        <h3>貼哪裡</h3>
-        <p><strong>用戶腳本 → OCS 腳本 → 設定 → 答題 → 題庫配置</strong>。貼上後要<strong>重新啟動該瀏覽器</strong>，設定才會載入。</p>
+        <h3>贴哪里</h3>
+        <p><strong>用户脚本 → OCS 脚本 → 设定 → 答题 → 题库配置</strong>。贴上后要<strong>重新启动该浏览器</strong>，设定才会载入。</p>
       </article>
     </div>
   </section>
 
   <!-- FAQ -->
   <section>
-    <h2>常見問題</h2>
+    <h2>常见问题</h2>
     <details class="faq">
-      <summary>雙擊 exe 沒反應，或彈出 SmartScreen 警告</summary>
-      <p>因為啟動器沒有數位簽章，Windows 會提示「未知發行者」。點「更多資訊 → 仍要執行」即可，原始碼在 GitHub 可自行檢查。若視窗一閃即逝，多數是防毒軟件攔截了內附的 <code class="inline">node.exe</code>。</p>
+      <summary>双击 exe 没反应，或弹出 SmartScreen 警告</summary>
+      <p>因为启动器没有数位签章，Windows 会提示「未知发行者」。点「更多资讯 → 仍要执行」即可，原始码在 GitHub 可自行检查。若视窗一闪即逝，多数是防毒软件拦截了内附的 <code class="inline">node.exe</code>。</p>
     </details>
     <details class="faq">
-      <summary>OCS 顯示「無法選擇，可能是題庫答案錯誤」</summary>
-      <p>通常是答案格式與選項對不上。到控制台把「答案格式」改為 <code class="inline">text</code>（回選項原文），或更新到最新版本——舊版對「選項擠成一行」與「判斷題」處理不完整。</p>
+      <summary>OCS 显示「无法选择，可能是题库答案错误」</summary>
+      <p>通常是答案格式与选项对不上。到控制台把「答案格式」改为 <code class="inline">text</code>（回选项原文），或更新到最新版本——旧版对「选项挤成一行」与「判断题」处理不完整。</p>
     </details>
     <details class="faq">
-      <summary>Worker 版收到 Cloudflare 的 KV 額度警告</summary>
-      <p>免費 KV 每日 1,000 次寫入。控制台的「KV 用量 · 清理」可查看今日寫入、一鍵清理，並設定自動清理天數；用量真的很大時可關閉「記錄答題」，或改用本機版。</p>
+      <summary>Worker 版收到 Cloudflare 的 KV 额度警告</summary>
+      <p>免费 KV 每日 1,000 次写入。控制台的「KV 用量 · 清理」可查看今日写入、一键清理，并设定自动清理天数；用量真的很大时可关闭「记录答题」，或改用本机版。</p>
     </details>
     <details class="faq">
-      <summary>Workers AI 免費額度還剩多少？</summary>
-      <p>控制台「Workers AI 免費額度」卡片會顯示今日已用與剩餘 Neurons（每日 10,000，UTC 00:00 重置）。查詢需要填 Cloudflare 帳號 ID 與具備 Account Analytics: Read 權限的 Token。</p>
+      <summary>Workers AI 免费额度还剩多少？</summary>
+      <p>控制台「Workers AI 免费额度」卡片会显示今日已用与剩余 Neurons（每日 10,000，UTC 00:00 重置）。查询需要填 Cloudflare 帐号 ID 与具备 Account Analytics: Read 权限的 Token。</p>
     </details>
     <details class="faq">
-      <summary>會不會被學校偵測、有沒有風險？</summary>
-      <p>本專案只是把題目送去模型並回傳答案，不會修改平台資料。但 AI 答案不保證正確，使用與否、後果自負；請自行衡量並遵守所屬學校的學術規範與平台條款。</p>
+      <summary>会不会被学校侦测、有没有风险？</summary>
+      <p>本专案只是把题目送去模型并回传答案，不会修改平台资料。但 AI 答案不保证正确，使用与否、后果自负；请自行衡量并遵守所属学校的学术规范与平台条款。</p>
     </details>
   </section>
 </main>
 
 <footer>
-  <p>&copy; <span id="year"></span> Thomas Wan · 保留所有權利</p>
+  <p>&copy; <span id="year"></span> Thomas Wan · 保留所有权利</p>
   <p style="margin-top:8px">
-    <a href="../">← 返回原創項目</a> ·
+    <a href="../">← 返回原创项目</a> ·
     <a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">GitHub</a> ·
     <a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a>
   </p>
 
-  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">專案倉庫</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">下載</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/ocs-ai-answerer/index.html" rel="noopener" data-i18n="footer.pageSource">此頁原始碼</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/issues" rel="noopener" data-i18n="footer.issues">回報問題</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">专案仓库</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/releases/latest" rel="noopener">下载</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/original/ocs-ai-answerer/index.html" rel="noopener" data-i18n="footer.pageSource">此页原始码</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer/issues" rel="noopener" data-i18n="footer.issues">回报问题</a></p>
 </footer>
 
 <script src="/assets/site.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // 深色模式：沿用全站 localStorage 設定
+  // 深色模式：沿用全站 localStorage 设定
   function toggleDarkMode() {
     document.body.classList.toggle('dark');
     localStorage.setItem('darkMode', document.body.classList.contains('dark'));
   }
   if (localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
 
-  // Tabs：滑動指示器 + 面板左右滑入（鍵盤可用）
+  // Tabs：滑动指示器 + 面板左右滑入（键盘可用）
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const tablist = document.querySelector('.tabs');
   const pill = document.querySelector('.tab-pill');
@@ -590,7 +590,7 @@ wrangler deploy</pre>
       panel.hidden = !on;
       panel.classList.remove('slide-in-left', 'slide-in-right');
       if (on && animate) {
-        // 觸發重排，讓動畫可以重播
+        // 触发重排，让动画可以重播
         void panel.offsetWidth;
         panel.classList.add(goingRight ? 'slide-in-right' : 'slide-in-left');
       }
@@ -611,12 +611,12 @@ wrangler deploy</pre>
     });
   });
 
-  // 初始定位（等字體載入完再量一次，避免寬度偏差）
+  // 初始定位（等字体载入完再量一次，避免宽度偏差）
   movePill(tabs[activeIndex], false);
   window.addEventListener('load', () => movePill(tabs[activeIndex], false));
   window.addEventListener('resize', () => movePill(tabs[activeIndex], false));
 
-  // FAQ 展開／收合動畫
+  // FAQ 展开／收合动画
   document.querySelectorAll('details.faq').forEach((d) => {
     const body = d.querySelector('p');
     if (!body) return;

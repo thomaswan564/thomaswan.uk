@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>使用指導 — OCS AI 題庫 · Thomas Wan</title>
-  <meta name="description" content="滾動式使用指導：連接控制台、選模型、開啟圖片題與聽力題，畫面會隨滾動切換並指出要點的位置。" />
+  <title>使用指导 — OCS AI 题库 · Thomas Wan</title>
+  <meta name="description" content="滚动式使用指导：连接控制台、选模型、开启图片题与听力题，画面会随滚动切换并指出要点的位置。" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/assets/site.css" />
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}.panel{opacity:1!important}</style></noscript>
@@ -24,7 +24,7 @@
     .panel.active { opacity: 1; transform: none; position: relative; }
     .panel img { display: block; width: 100%; height: auto; }
 
-    /* 只有點擊效果，沒有箭頭 */
+    /* 只有点击效果，没有箭头 */
     .hl {
       position: absolute; border-radius: 10px; border: 2px solid #4f9cff;
       box-shadow: 0 0 0 6px rgba(79,156,255,.16), 0 0 24px rgba(79,156,255,.35);
@@ -71,37 +71,37 @@
   </style>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要內容</a>
+<a class="skip" href="#main">跳到主要内容</a>
 
 <header class="site">
-  <nav class="nav" aria-label="主選單">
+  <nav class="nav" aria-label="主选单">
     <a class="brand" href="/"><img src="/favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
     <ul>
-      <li class="hide-sm"><a href="/#about" data-i18n="nav.about">關於我</a></li>
+      <li class="hide-sm"><a href="/#about" data-i18n="nav.about">关于我</a></li>
       <li class="hide-sm"><a href="/#projects" data-i18n="nav.projects">作品展示</a></li>
-      <li><a href="/original" data-i18n="nav.original">原創項目</a></li>
-      <li class="hide-sm"><a href="/share" data-i18n="nav.share">轉載項目</a></li>
-      <li><a href="/contact" data-i18n="nav.contact">聯絡方式</a></li>
+      <li><a href="/original" data-i18n="nav.original">原创项目</a></li>
+      <li class="hide-sm"><a href="/share" data-i18n="nav.share">转载项目</a></li>
+      <li><a href="/contact" data-i18n="nav.contact">联络方式</a></li>
       <li><a href="https://github.com/thomaswan564/" rel="noopener" title="GitHub">GitHub</a></li>
-      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
+      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切换深色模式">🌓</button></li>
     </ul>
   </nav>
 </header>
 
-<nav class="crumbs" aria-label="路徑">
+<nav class="crumbs" aria-label="路径">
   <ol>
-    <li><a href="/">首頁</a></li>
-    <li><a href="/original">原創項目</a></li>
-    <li><a href="/original/ocs-ai-answerer">OCS AI 題庫</a></li>
-    <li><span aria-current="page">使用指導</span></li>
+    <li><a href="/">首页</a></li>
+    <li><a href="/original">原创项目</a></li>
+    <li><a href="/original/ocs-ai-answerer">OCS AI 题库</a></li>
+    <li><span aria-current="page">使用指导</span></li>
   </ol>
 </nav>
 
 <main id="main">
   <section class="hero" style="padding-bottom:8px">
     <span class="eyebrow" data-reveal>Guide · 4 步</span>
-    <h1 data-reveal>使用指導</h1>
-    <p class="lede" data-reveal>往下滾，畫面會切換到下一步，藍框標出要點的位置。</p>
+    <h1 data-reveal>使用指导</h1>
+    <p class="lede" data-reveal>往下滚，画面会切换到下一步，蓝框标出要点的位置。</p>
   </section>
 
   <section class="block" style="padding-top:0">
@@ -109,7 +109,7 @@
       <div class="stage">
         <div class="frame" id="frame">
           <div class="panel active" data-panel="1">
-            <img src="/original/ocs-ai-answerer/img/guide-console.png" alt="控制台主畫面" width="1440" height="1100" />
+            <img src="/original/ocs-ai-answerer/img/guide-console.png" alt="控制台主画面" width="1440" height="1100" />
           </div>
 
           <div class="hl" id="hl"></div>
@@ -122,30 +122,30 @@
       <div class="steps" id="steps">
         <article class="step" data-panel="1" data-x="30.5" data-y="21" data-w="33" data-h="4.5">
           <span class="num">STEP 01</span>
-          <h2>填 API 地址與模型</h2>
-          <p>「模型來源」選「自己的 API」，填地址與模型名。</p>
-          <p class="tip">Key 只存在 Cloudflare KV，頁面只會顯示「已保存」。</p>
+          <h2>填 API 地址与模型</h2>
+          <p>「模型来源」选「自己的 API」，填地址与模型名。</p>
+          <p class="tip">Key 只存在 Cloudflare KV，页面只会显示「已保存」。</p>
         </article>
 
         <article class="step" data-panel="1" data-x="30.5" data-y="33.5" data-w="33" data-h="4.5">
           <span class="num">STEP 02</span>
           <h2>填入 API Key</h2>
-          <p>在 API Key 欄貼上你的 Key，保存後即生效。</p>
-          <p class="tip">Key 只存在 Cloudflare KV，頁面只會顯示「已保存」。</p>
+          <p>在 API Key 栏贴上你的 Key，保存后即生效。</p>
+          <p class="tip">Key 只存在 Cloudflare KV，页面只会显示「已保存」。</p>
         </article>
 
         <article class="step" data-panel="1" data-x="14.3" data-y="66.7" data-w="12" data-h="3.4">
           <span class="num">STEP 03</span>
-          <h2>開啟圖片題</h2>
-          <p>捲到「圖片題 · 聽力題」，勾選圖片題，OCS 傳來的圖片就會交給視覺模型。</p>
-          <p class="tip">記得同時在 OCS 勾選「圖片題優化」，圖片才會以 base64 送出。</p>
+          <h2>开启图片题</h2>
+          <p>卷到「图片题 · 听力题」，勾选图片题，OCS 传来的图片就会交给视觉模型。</p>
+          <p class="tip">记得同时在 OCS 勾选「图片题优化」，图片才会以 base64 送出。</p>
         </article>
 
         <article class="step" data-panel="1" data-x="69" data-y="51.5" data-w="34" data-h="4.5">
           <span class="num">STEP 04</span>
-          <h2>設定填空題模型</h2>
-          <p>「填空題專用模型」建議填非思考模型，避免思考過長被截斷。</p>
-          <p class="tip">例如 <code>deepseek-v4-pro</code>；聽力題與圖片題開關在下方同一張卡。</p>
+          <h2>设定填空题模型</h2>
+          <p>「填空题专用模型」建议填非思考模型，避免思考过长被截断。</p>
+          <p class="tip">例如 <code>deepseek-v4-pro</code>；听力题与图片题开关在下方同一张卡。</p>
         </article>
       </div>
     </div>
@@ -153,12 +153,12 @@
 </main>
 
 <footer class="site">
-  <p>&copy; <span id="currentYear"></span> Thomas Wan · <span data-i18n="footer.rights">保留所有權利</span></p>
+  <p>&copy; <span id="currentYear"></span> Thomas Wan · <span data-i18n="footer.rights">保留所有权利</span></p>
   <p style="margin-top:8px"><a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a></p>
-  <p class="page-repo" style="margin-top:8px"><a href="/original/ocs-ai-answerer">← 回題庫項目</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">專案倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" data-i18n="footer.siteRepo">網站倉庫</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="/original/ocs-ai-answerer">← 回题库项目</a> · <a href="https://github.com/thomaswan564/ocs-ai-answerer" rel="noopener">专案仓库</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" data-i18n="footer.siteRepo">网站仓库</a></p>
 </footer>
 
-<button class="back-to-top" aria-label="回到頂端">↑</button>
+<button class="back-to-top" aria-label="回到顶端">↑</button>
 <script src="/assets/site.js"></script>
 <script src="/assets/i18n.js" defer></script>
 <script>

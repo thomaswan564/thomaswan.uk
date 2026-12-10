@@ -32,34 +32,34 @@ Never put any of these values in HTML or client-side JavaScript.
 - Honeypot field `website` must be empty (bots fill it → rejected with 400).
 - Limits: name ≤ 80 chars, email ≤ 254, message ≤ 5000.
 - The email is sent as **HTML + plain text**, `Reply-To` is the visitor's
-  address, and the subject is `【網站聯絡】<name>`.
+  address, and the subject is `【网站联络】<name>`.
 - Success returns `{ "ok": true, "id": "<resend-id>" }`.
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `郵件服務尚未完成設定` (500) | One of the required variables is missing | Add the variables, then redeploy |
-| `人機驗證已失效` (400) | Token expired / wrong sitekey-secret pair | Check that the sitekey and `TURNSTILE_SECRET_KEY` belong to the same widget |
-| `郵件服務憑證無效` (502) | Resend rejected the API key (401/403) | Re-issue the key |
-| `寄件人或收件人設定有誤` (502) | Sender domain unverified, or invalid address (400/422) | Verify the domain in Resend and match `CONTACT_FROM_EMAIL` |
+| `邮件服务尚未完成设定` (500) | One of the required variables is missing | Add the variables, then redeploy |
+| `人机验证已失效` (400) | Token expired / wrong sitekey-secret pair | Check that the sitekey and `TURNSTILE_SECRET_KEY` belong to the same widget |
+| `邮件服务凭证无效` (502) | Resend rejected the API key (401/403) | Re-issue the key |
+| `寄件人或收件人设定有误` (502) | Sender domain unverified, or invalid address (400/422) | Verify the domain in Resend and match `CONTACT_FROM_EMAIL` |
 | Nothing arrives | Check Resend → **Emails** log; also check spam | — |
 
 After changing variables you must redeploy the Pages project for the Function
 to pick them up.
 
-## 收不到信？先看這幾項
+## 收不到信？先看这几项
 
-1. **收件地址是什麼**：GET /api/contact 會回傳遮罩後的信箱（例如 	***@qq.com）。
-   確認 CONTACT_TO_EMAIL 就是你想收信的信箱。
-2. **垃圾郵件**：QQ／163 等郵箱對陌生寄件人較嚴格，先找垃圾郵件匣並設為白名單。
-3. **查 Resend 記錄**：Resend Dashboard → **Emails**，可看到每封信的
-   delivered / ounced / complained 狀態。用 **Sending access** 權限的 Key
-   無法透過 API 查（會回 401），Dashboard 仍看得到。
-4. **SPF**：	homaswan.uk 的 SPF 目前沒有包含 Resend，建議改成：
+1. **收件地址是什么**：GET /api/contact 会回传遮罩后的信箱（例如 	***@qq.com）。
+   确认 CONTACT_TO_EMAIL 就是你想收信的信箱。
+2. **垃圾邮件**：QQ／163 等邮箱对陌生寄件人较严格，先找垃圾邮件匣并设为白名单。
+3. **查 Resend 记录**：Resend Dashboard → **Emails**，可看到每封信的
+   delivered / ounced / complained 状态。用 **Sending access** 权限的 Key
+   无法透过 API 查（会回 401），Dashboard 仍看得到。
+4. **SPF**：	homaswan.uk 的 SPF 目前没有包含 Resend，建议改成：
    `
    v=spf1 include:_spf.mx.cloudflare.net include:_spf.resend.com ~all
    `
-   DKIM（esend._domainkey）已存在，補上 SPF 可明顯改善送達率。
-5. **DMARC 重複**：_dmarc.thomaswan.uk 有兩筆 TXT，屬於無效設定，建議只保留一筆
+   DKIM（esend._domainkey）已存在，补上 SPF 可明显改善送达率。
+5. **DMARC 重复**：_dmarc.thomaswan.uk 有两笔 TXT，属于无效设定，建议只保留一笔
    （=DMARC1; p=none; rua=mailto:...）。

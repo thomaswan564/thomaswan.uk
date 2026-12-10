@@ -1,13 +1,13 @@
 /**
  * /api/contact
- *    POST → Turnstile 驗證 → Resend 寄信 → 回傳追蹤編號與投遞狀態
- *    GET  → 自我診斷（環境變數是否齊全、寄件網域驗證狀態）
+ *    POST → Turnstile 验证 → Resend 寄信 → 回传追踪编号与投递状态
+ *    GET  → 自我诊断（环境变数是否齐全、寄件网域验证状态）
  *
- * 環境變數（Cloudflare Pages → Settings → Variables and Secrets）：
- *   TURNSTILE_SECRET_KEY   Turnstile 密鑰（必填）
+ * 环境变数（Cloudflare Pages → Settings → Variables and Secrets）：
+ *   TURNSTILE_SECRET_KEY   Turnstile 密钥（必填）
  *   RESEND_API_KEY         Resend API Key（必填，Secret）
  *   CONTACT_TO_EMAIL       收件信箱（必填）
- *   CONTACT_FROM_EMAIL     寄件人（選填，需為 Resend 已驗證網域）
+ *   CONTACT_FROM_EMAIL     寄件人（选填，需为 Resend 已验证网域）
  */
 
 const MAX = { name: 80, email: 254, message: 5000 };
@@ -21,7 +21,7 @@ export async function onRequestPost(context) {
   try {
     body = await request.json();
   } catch {
-    return json({ error: '請求格式無效' }, 400);
+    return json({ error: '请求格式无效' }, 400);
   }
 
   const name = str(body.name);
@@ -30,17 +30,17 @@ export async function onRequestPost(context) {
   const captchaToken = str(body.captchaToken);
   const honeypot = str(body.website);
 
-  if (honeypot) return json({ error: '送出失敗，請稍後再試' }, 400);
+  if (honeypot) return json({ error: '送出失败，请稍后再试' }, 400);
 
-  if (!name || name.length > MAX.name) return json({ error: '請填寫姓名（最多 80 字）' }, 400);
-  if (!isEmail(email) || email.length > MAX.email) return json({ error: '請填寫有效的 Email' }, 400);
-  if (!message || message.length > MAX.message) return json({ error: '請填寫訊息內容（最多 5000 字）' }, 400);
-  if (!captchaToken) return json({ error: '請完成人機驗證' }, 400);
+  if (!name || name.length > MAX.name) return json({ error: '请填写姓名（最多 80 字）' }, 400);
+  if (!isEmail(email) || email.length > MAX.email) return json({ error: '请填写有效的 Email' }, 400);
+  if (!message || message.length > MAX.message) return json({ error: '请填写讯息内容（最多 5000 字）' }, 400);
+  if (!captchaToken) return json({ error: '请完成人机验证' }, 400);
 
   const missing = ['TURNSTILE_SECRET_KEY', 'RESEND_API_KEY', 'CONTACT_TO_EMAIL'].filter((k) => !env[k]);
   if (missing.length) {
     console.error('[contact] missing env:', missing.join(', '));
-    return json({ error: '郵件服務尚未完成設定', missing }, 500);
+    return json({ error: '邮件服务尚未完成设定', missing }, 500);
   }
 
   // ---------- Turnstile ----------
@@ -58,36 +58,36 @@ export async function onRequestPost(context) {
     captcha = await res.json();
   } catch (e) {
     console.error('[contact] turnstile request failed:', e && e.message);
-    return json({ error: '人機驗證暫時無法使用，請稍後再試' }, 502);
+    return json({ error: '人机验证暂时无法使用，请稍后再试' }, 502);
   }
 
   if (!captcha || !captcha.success) {
-    return json({ error: '人機驗證已失效，請重新驗證' }, 400);
+    return json({ error: '人机验证已失效，请重新验证' }, 400);
   }
 
   // ---------- 寄信 ----------
   const to = env.CONTACT_TO_EMAIL;
-  const from = env.CONTACT_FROM_EMAIL || '網站聯絡表單 <onboarding@resend.dev>';
-  const subject = `【網站聯絡】${name}`;
+  const from = env.CONTACT_FROM_EMAIL || '网站联络表单 <onboarding@resend.dev>';
+  const subject = `【网站联络】${name}`;
   const ip = request.headers.get('CF-Connecting-IP') || '未知';
   const ua = (request.headers.get('User-Agent') || '').slice(0, 200);
   const time = new Date().toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong' });
 
-  const text = [`姓名：${name}`, `Email：${email}`, `時間：${time}`, `IP：${ip}`, '', '訊息內容：', message].join('\n');
+  const text = [`姓名：${name}`, `Email：${email}`, `时间：${time}`, `IP：${ip}`, '', '讯息内容：', message].join('\n');
 
   const html = `<!doctype html>
 <html lang="zh-Hant"><body style="margin:0;padding:24px;background:#f5f5f7;font-family:-apple-system,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;color:#1d1d1f">
   <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;border:1px solid #e5e5ea">
-    <h2 style="margin:0 0 16px;font-size:18px">網站聯絡表單</h2>
+    <h2 style="margin:0 0 16px;font-size:18px">网站联络表单</h2>
     <table style="width:100%;font-size:14px;line-height:1.7;border-collapse:collapse">
       <tr><td style="color:#6e6e73;width:72px;padding:4px 0">姓名</td><td style="padding:4px 0">${esc(name)}</td></tr>
       <tr><td style="color:#6e6e73;padding:4px 0">Email</td><td style="padding:4px 0"><a href="mailto:${esc(email)}" style="color:#0071e3">${esc(email)}</a></td></tr>
-      <tr><td style="color:#6e6e73;padding:4px 0">時間</td><td style="padding:4px 0">${esc(time)}</td></tr>
+      <tr><td style="color:#6e6e73;padding:4px 0">时间</td><td style="padding:4px 0">${esc(time)}</td></tr>
       <tr><td style="color:#6e6e73;padding:4px 0">IP</td><td style="padding:4px 0">${esc(ip)}</td></tr>
     </table>
     <hr style="border:0;border-top:1px solid #e5e5ea;margin:16px 0" />
     <div style="font-size:15px;line-height:1.75;white-space:pre-wrap">${esc(message)}</div>
-    <p style="margin:20px 0 0;font-size:12px;color:#86868b">由 thomaswan.uk 聯絡表單送出 · ${esc(ua)}</p>
+    <p style="margin:20px 0 0;font-size:12px;color:#86868b">由 thomaswan.uk 联络表单送出 · ${esc(ua)}</p>
   </div>
 </body></html>`;
 
@@ -105,19 +105,19 @@ export async function onRequestPost(context) {
     const raw = await res.text();
     if (!res.ok) {
       console.error('[contact] resend failed', res.status, raw.slice(0, 500));
-      let hint = '郵件發送失敗，請稍後再試';
-      if (res.status === 401 || res.status === 403) hint = '郵件服務憑證無效，請聯絡站長';
-      if (res.status === 422 || res.status === 400) hint = '寄件人或收件人設定有誤，請聯絡站長';
+      let hint = '邮件发送失败，请稍后再试';
+      if (res.status === 401 || res.status === 403) hint = '邮件服务凭证无效，请联络站长';
+      if (res.status === 422 || res.status === 400) hint = '寄件人或收件人设定有误，请联络站长';
       return json({ error: hint, resendStatus: res.status }, 502);
     }
 
     resend = JSON.parse(raw || '{}');
   } catch (e) {
     console.error('[contact] resend request error:', e && e.message);
-    return json({ error: '郵件服務暫時無法使用，請稍後再試' }, 502);
+    return json({ error: '邮件服务暂时无法使用，请稍后再试' }, 502);
   }
 
-  // ---------- 投遞狀態 ----------
+  // ---------- 投递状态 ----------
   const id = resend && resend.id ? resend.id : null;
   let delivery = null;
 
@@ -139,7 +139,7 @@ export async function onRequestPost(context) {
 
   if (delivery === 'bounced' || delivery === 'failed' || delivery === 'complained') {
     return json(
-      { error: '郵件被退信或投遞失敗，請確認收件信箱是否正確（追蹤編號 ' + id + '）', id, delivery },
+      { error: '邮件被退信或投递失败，请确认收件信箱是否正确（追踪编号 ' + id + '）', id, delivery },
       502
     );
   }
@@ -147,7 +147,7 @@ export async function onRequestPost(context) {
   return json({ ok: true, id, delivery, from, to });
 }
 
-/* ============================ GET：診斷 ============================ */
+/* ============================ GET：诊断 ============================ */
 
 export async function onRequestGet(context) {
   const env = (context && context.env) || {};

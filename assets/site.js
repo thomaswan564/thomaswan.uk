@@ -1,4 +1,4 @@
-/* 全站共用行為：深色模式、進場動畫、年份、回到頂端 */
+/* 全站共用行为：深色模式、进场动画、年份、回到顶端 */
 (function () {
   'use strict';
 
@@ -20,12 +20,12 @@
     if (el) el.textContent = new Date().getFullYear();
   }
 
-  /* ---- 進場動畫：IntersectionObserver 觸發，支援 staggered delay ---- */
+  /* ---- 进场动画：IntersectionObserver 触发，支援 staggered delay ---- */
   function initReveal() {
     var items = document.querySelectorAll('[data-reveal]');
     if (!items.length) return;
 
-    /* 需要靜態畫面（截圖、列印）時可用 ?noanim=1 直接顯示 */
+    /* 需要静态画面（截图、列印）时可用 ?noanim=1 直接显示 */
     if (location.search.indexOf('noanim') !== -1) {
       items.forEach(function (el) { el.classList.add('is-visible'); });
       return;
@@ -54,7 +54,7 @@
       io.observe(el);
     });
 
-    /* 保險：若觀察器因任何原因沒觸發，1.5 秒後直接顯示，避免內容一直隱形 */
+    /* 保险：若观察器因任何原因没触发，1.5 秒后直接显示，避免内容一直隐形 */
     setTimeout(function () {
       items.forEach(function (el) {
         if (!el.classList.contains('is-visible')) {
@@ -65,7 +65,7 @@
     }, 1500);
   }
 
-  /* ---- 進度條：進入視窗後才跑 ---- */
+  /* ---- 进度条：进入视窗后才跑 ---- */
   function initSkillBars() {
     var bars = document.querySelectorAll('.skill-bar-fill[data-percentage]');
     if (!bars.length) return;
@@ -100,7 +100,7 @@
     });
   }
 
-  /* ---- 回到頂端 ---- */
+  /* ---- 回到顶端 ---- */
   function initBackToTop() {
     var btn = document.querySelector('.back-to-top');
     if (!btn) return;

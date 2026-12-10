@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>聯絡方式 — Thomas Wan</title>
-  <meta name="description" content="聯絡 Thomas Wan：填寫表單直接寄到信箱，或透過 Email、GitHub、Telegram、WeChat。" />
+  <title>联络方式 — Thomas Wan</title>
+  <meta name="description" content="联络 Thomas Wan：填写表单直接寄到信箱，或透过 Email、GitHub、Telegram、WeChat。" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/assets/site.css" />
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
@@ -47,45 +47,45 @@
   </style>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要內容</a>
+<a class="skip" href="#main">跳到主要内容</a>
 
 <header class="site">
-  <nav class="nav" aria-label="主選單">
+  <nav class="nav" aria-label="主选单">
     <a class="brand" href="/"><img src="/favicon.ico" alt="" width="22" height="22" />Thomas Wan</a>
     <ul>
-      <li class="hide-sm"><a href="/#about" data-i18n="nav.about">關於我</a></li>
+      <li class="hide-sm"><a href="/#about" data-i18n="nav.about">关于我</a></li>
       <li class="hide-sm"><a href="/#projects" data-i18n="nav.projects">作品展示</a></li>
-      <li class="hide-sm"><a href="/original" data-i18n="nav.original">原創項目</a></li>
-      <li class="hide-sm"><a href="/share" data-i18n="nav.share">轉載項目</a></li>
-      <li><a href="/contact" aria-current="page" data-i18n="nav.contact">聯絡方式</a></li>
+      <li class="hide-sm"><a href="/original" data-i18n="nav.original">原创项目</a></li>
+      <li class="hide-sm"><a href="/share" data-i18n="nav.share">转载项目</a></li>
+      <li><a href="/contact" aria-current="page" data-i18n="nav.contact">联络方式</a></li>
       <li><a href="https://github.com/thomaswan564/" rel="noopener" title="GitHub">GitHub</a></li>
-      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切換深色模式">🌓</button></li>
+      <li><button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="切换深色模式">🌓</button></li>
     </ul>
   </nav>
 </header>
 
-<nav class="crumbs" aria-label="路徑">
+<nav class="crumbs" aria-label="路径">
   <ol>
-    <li><a href="/">首頁</a></li>
-    <li><span aria-current="page">聯絡方式</span></li>
+    <li><a href="/">首页</a></li>
+    <li><span aria-current="page">联络方式</span></li>
   </ol>
 </nav>
 
 <main id="main">
   <section class="hero" style="padding-bottom:24px;text-align:left">
     <span class="eyebrow" data-reveal>Contact</span>
-    <h1 data-reveal>聯絡方式</h1>
-    <p class="lede" data-reveal style="margin:0">有項目想合作、想問技術問題，或單純想打個招呼，都可以找我。填好表單送出，訊息會直接寄到我的信箱。</p>
+    <h1 data-reveal>联络方式</h1>
+    <p class="lede" data-reveal style="margin:0">有项目想合作、想问技术问题，或单纯想打个招呼，都可以找我。填好表单送出，讯息会直接寄到我的信箱。</p>
   </section>
 
   <section class="block" style="border-top:0;padding-top:16px">
     <div class="grid grid-2" style="align-items:start">
-      <!-- 表單 -->
+      <!-- 表单 -->
       <div class="card" data-reveal>
         <form id="contactForm" novalidate>
           <div class="field" id="f-name">
             <label for="name">姓名</label>
-            <input type="text" id="name" name="name" autocomplete="name" maxlength="80" placeholder="怎麼稱呼你？" required />
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="80" placeholder="怎么称呼你？" required />
             <span class="err" id="err-name" hidden></span>
           </div>
 
@@ -96,13 +96,13 @@
           </div>
 
           <div class="field" id="f-message">
-            <label for="message">訊息內容</label>
-            <textarea id="message" name="message" rows="6" maxlength="5000" placeholder="想說的話、合作內容、問題細節…" required></textarea>
+            <label for="message">讯息内容</label>
+            <textarea id="message" name="message" rows="6" maxlength="5000" placeholder="想说的话、合作内容、问题细节…" required></textarea>
             <div class="counter"><span id="count">0</span> / 5000</div>
             <span class="err" id="err-message" hidden></span>
           </div>
 
-          <!-- 反垃圾：真人看不到，機器人會填 -->
+          <!-- 反垃圾：真人看不到，机器人会填 -->
           <div class="honeypot" aria-hidden="true">
             <label for="website">Website</label>
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
@@ -113,23 +113,23 @@
           <div class="status" id="formStatus" role="status" aria-live="polite"></div>
 
           <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
-            <button type="submit" id="submitBtn" class="btn btn-primary" disabled>送出訊息</button>
-            <span class="hint" style="font-size:12.5px;color:var(--text-2)" id="submitHint">完成人機驗證後即可送出</span>
+            <button type="submit" id="submitBtn" class="btn btn-primary" disabled>送出讯息</button>
+            <span class="hint" style="font-size:12.5px;color:var(--text-2)" id="submitHint">完成人机验证后即可送出</span>
           </div>
         </form>
 
         <div class="sent" id="sentPanel" hidden>
           <div class="tick" aria-hidden="true">✓</div>
-          <h3>訊息已送出</h3>
-          <p style="color:var(--text-2);margin-top:8px">多謝你的聯絡，我會盡快回覆（通常一兩天內）。</p>
+          <h3>讯息已送出</h3>
+          <p style="color:var(--text-2);margin-top:8px">多谢你的联络，我会尽快回复（通常一两天内）。</p>
           <p id="sentMeta" style="color:var(--text-2);font-size:12px;margin-top:10px"></p>
-          <button class="btn btn-ghost" type="button" id="againBtn" style="margin-top:16px">再寫一封</button>
+          <button class="btn btn-ghost" type="button" id="againBtn" style="margin-top:16px">再写一封</button>
         </div>
       </div>
 
       <!-- 其他方式 -->
       <div class="card" data-reveal>
-        <h3>其他聯絡方式</h3>
+        <h3>其他联络方式</h3>
         <p style="margin-top:12px">Email：<a href="mailto:report@thomaswan.uk">report@thomaswan.uk</a></p>
         <p style="margin-top:8px">GitHub：<a href="https://github.com/thomaswan564" rel="noopener">@thomaswan564</a></p>
         <p class="hover-target" style="margin-top:8px">
@@ -137,11 +137,11 @@
           <span class="qr-popup"><img src="/contact/imgs/telegram.jpg" width="160" alt="Telegram QR Code" /></span>
         </p>
         <p class="hover-target" style="margin-top:8px">
-          WeChat：移到此處顯示 QR Code
+          WeChat：移到此处显示 QR Code
           <span class="qr-popup"><img src="/contact/imgs/wechat.jpg" width="160" alt="WeChat QR Code" /></span>
         </p>
         <p style="margin-top:18px;font-size:13px;color:var(--text-2)">
-          表單由 Cloudflare Pages Functions 處理：先做 Turnstile 人機驗證，再經 Resend 寄出，內容不會存在這個網站上。
+          表单由 Cloudflare Pages Functions 处理：先做 Turnstile 人机验证，再经 Resend 寄出，内容不会存在这个网站上。
         </p>
       </div>
     </div>
@@ -149,12 +149,12 @@
 </main>
 
 <footer class="site">
-  <p>&copy; <span id="currentYear"></span> Thomas Wan · <span data-i18n="footer.rights">保留所有權利</span></p>
+  <p>&copy; <span id="currentYear"></span> Thomas Wan · <span data-i18n="footer.rights">保留所有权利</span></p>
   <p style="margin-top:8px"><a href="https://icp.gov.moe/?keyword=20250633" rel="noopener">萌ICP备20250633号</a></p>
-  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/contact/index.html" rel="noopener" data-i18n="footer.pageSource">此頁原始碼</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" data-i18n="footer.siteRepo">網站倉庫</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener" data-i18n="footer.issues">回報問題</a></p>
+  <p class="page-repo" style="margin-top:8px"><a href="https://github.com/thomaswan564/thomaswan.uk/blob/%E4%B8%BB%E8%A6%81%E7%9A%84/contact/index.html" rel="noopener" data-i18n="footer.pageSource">此页原始码</a> · <a href="https://github.com/thomaswan564/thomaswan.uk" rel="noopener" data-i18n="footer.siteRepo">网站仓库</a> · <a href="https://github.com/thomaswan564/thomaswan.uk/issues" rel="noopener" data-i18n="footer.issues">回报问题</a></p>
 </footer>
 
-<button class="back-to-top" aria-label="回到頂端">↑</button>
+<button class="back-to-top" aria-label="回到顶端">↑</button>
 <script src="/assets/site.js"></script>
 <script>
 (function () {
@@ -175,12 +175,12 @@
   window.onCaptchaSuccess = function (token) {
     captchaToken = token;
     submitBtn.disabled = sending;
-    submitHint.textContent = '已通過驗證，可以送出';
+    submitHint.textContent = '已通过验证，可以送出';
   };
   window.onCaptchaExpired = function () {
     captchaToken = '';
     submitBtn.disabled = true;
-    submitHint.textContent = '驗證已過期，請重新驗證';
+    submitHint.textContent = '验证已过期，请重新验证';
   };
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -189,25 +189,25 @@
     s.async = true;
     s.defer = true;
     s.onerror = function () {
-      submitHint.textContent = '人機驗證載入失敗，請關閉廣告攔截器後重新整理';
+      submitHint.textContent = '人机验证载入失败，请关闭广告拦截器后重新整理';
     };
     document.head.appendChild(s);
 
-    // 8 秒後仍未渲染出 widget，提示使用者
+    // 8 秒后仍未渲染出 widget，提示使用者
     setTimeout(function () {
       var box = document.querySelector('.cf-turnstile');
       if (box && !box.querySelector('iframe')) {
-        submitHint.textContent = '人機驗證未載入，請重新整理頁面再試';
+        submitHint.textContent = '人机验证未载入，请重新整理页面再试';
       }
     }, 8000);
   });
 
-  /* ---------- 字數 ---------- */
+  /* ---------- 字数 ---------- */
   messageEl.addEventListener('input', function () {
     counter.textContent = String(messageEl.value.length);
   });
 
-  /* ---------- 狀態顯示 ---------- */
+  /* ---------- 状态显示 ---------- */
   function showStatus(kind, text) {
     statusEl.className = 'status show ' + kind;
     statusEl.innerHTML = '<span class="ico" aria-hidden="true">' + (kind === 'ok' ? '✓' : '!') + '</span><span>' + text + '</span>';
@@ -217,7 +217,7 @@
     statusEl.innerHTML = '';
   }
 
-  /* ---------- 欄位錯誤 ---------- */
+  /* ---------- 栏位错误 ---------- */
   function setFieldError(id, msg) {
     var wrap = document.getElementById('f-' + id);
     var err = document.getElementById('err-' + id);
@@ -239,15 +239,15 @@
     var email = form.elements['email'].value.trim();
     var message = form.elements['message'].value.trim();
 
-    if (!name) { setFieldError('name', '請填寫姓名'); ok = false; }
+    if (!name) { setFieldError('name', '请填写姓名'); ok = false; }
     else if (name.length > 80) { setFieldError('name', '姓名最多 80 字'); ok = false; }
     else setFieldError('name', '');
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setFieldError('email', '請填寫有效的 Email'); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setFieldError('email', '请填写有效的 Email'); ok = false; }
     else setFieldError('email', '');
 
-    if (!message) { setFieldError('message', '請填寫訊息內容'); ok = false; }
-    else if (message.length > 5000) { setFieldError('message', '訊息最多 5000 字'); ok = false; }
+    if (!message) { setFieldError('message', '请填写讯息内容'); ok = false; }
+    else if (message.length > 5000) { setFieldError('message', '讯息最多 5000 字'); ok = false; }
     else setFieldError('message', '');
 
     if (!ok) {
@@ -266,14 +266,14 @@
     if (!validate()) return;
 
     if (!captchaToken) {
-      showStatus('err', '請先完成人機驗證（勾選上方方框）');
+      showStatus('err', '请先完成人机验证（勾选上方方框）');
       return;
     }
 
-    // 前端簡易節流：10 秒內不重複送
+    // 前端简易节流：10 秒内不重复送
     var last = parseInt(localStorage.getItem('lastSubmitTime') || '0', 10);
     if (Date.now() - last < 10000) {
-      showStatus('err', '剛剛已送出一次，請稍等 10 秒再試。');
+      showStatus('err', '刚刚已送出一次，请稍等 10 秒再试。');
       return;
     }
 
@@ -297,33 +297,33 @@
 
       var data = await res.json().catch(function () { return {}; });
 
-      if (!res.ok) throw new Error(data.error || '送出失敗，請稍後再試');
+      if (!res.ok) throw new Error(data.error || '送出失败，请稍后再试');
 
       localStorage.setItem('lastSubmitTime', String(Date.now()));
 
       var meta = document.getElementById('sentMeta');
       var bits = [];
-      if (data.id) bits.push('追蹤編號：' + data.id);
-      if (data.delivery) bits.push('狀態：' + data.delivery);
+      if (data.id) bits.push('追踪编号：' + data.id);
+      if (data.delivery) bits.push('状态：' + data.delivery);
       meta.textContent = bits.join(' · ');
 
       form.hidden = true;
       sentPanel.hidden = false;
       sentPanel.focus && sentPanel.focus();
     } catch (err) {
-      showStatus('err', err.message || '送出失敗，請稍後再試');
+      showStatus('err', err.message || '送出失败，请稍后再试');
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
       captchaToken = '';
       if (window.turnstile) window.turnstile.reset();
-      submitHint.textContent = '請重新完成人機驗證';
+      submitHint.textContent = '请重新完成人机验证';
     } finally {
       sending = false;
       if (!form.hidden) submitBtn.textContent = originalLabel;
     }
   });
 
-  /* ---------- 再寫一封 ---------- */
+  /* ---------- 再写一封 ---------- */
   document.getElementById('againBtn').addEventListener('click', function () {
     form.reset();
     counter.textContent = '0';
@@ -333,8 +333,8 @@
     form.hidden = false;
     captchaToken = '';
     submitBtn.disabled = true;
-    submitBtn.textContent = '送出訊息';
-    submitHint.textContent = '完成人機驗證後即可送出';
+    submitBtn.textContent = '送出讯息';
+    submitHint.textContent = '完成人机验证后即可送出';
     if (window.turnstile) window.turnstile.reset();
     form.elements['name'].focus();
   });
